@@ -117,20 +117,76 @@
 
       <div class="feat-grid">
         <article class="feat wide reveal">
-          <div class="fv fv-dash">
-            <div class="mini-grid">
-              <span class="m ok"><span class="lg lg-book"><svg viewBox="0 0 32 32"><path d="M7 8h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H7zM25 8h-5a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H25z"/></svg></span><i></i></span>
-              <span class="m ok"><span class="lg lg-box"><svg viewBox="0 0 32 32"><path d="M16 5l10 5.5v11L16 27 6 21.5v-11zM6 10.5 16 16l10-5.5M16 16v11"/></svg></span><i></i></span>
-              <span class="m ok"><span class="lg lg-pot"><svg viewBox="0 0 32 32"><path d="M6 14h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6zM4 14h24M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></span><i></i></span>
-              <span class="m off"><span class="lg lg-chart"><svg viewBox="0 0 32 32"><path d="M6 26V6M6 26h20M11 21v-5M16 21v-9M21 21v-7"/></svg></span><i></i></span>
+          <div class="fv fv-dash" data-dash>
+            <div class="dash-side">
+              <span class="try">Try it: click an app</span>
+              <div class="mini-grid" role="tablist" aria-label="Hosted apps">
+                <button type="button" class="m ok sel" data-app="book" role="tab" aria-selected="true" aria-label="Book Club"><span class="lg lg-book"><svg viewBox="0 0 32 32"><path d="M7 8h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H7zM25 8h-5a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H25z"/></svg></span><i></i><em>Book Club</em></button>
+                <button type="button" class="m ok" data-app="track" role="tab" aria-selected="false" aria-label="Package tracker"><span class="lg lg-box"><svg viewBox="0 0 32 32"><path d="M16 5l10 5.5v11L16 27 6 21.5v-11zM6 10.5 16 16l10-5.5M16 16v11"/></svg></span><i></i><em>Package tracker</em></button>
+                <button type="button" class="m ok" data-app="food" role="tab" aria-selected="false" aria-label="Family recipes"><span class="lg lg-pot"><svg viewBox="0 0 32 32"><path d="M6 14h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6zM4 14h24M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></span><i></i><em>Family recipes</em></button>
+                <button type="button" class="m off" data-app="shop" role="tab" aria-selected="false" aria-label="Shop dashboard"><span class="lg lg-chart"><svg viewBox="0 0 32 32"><path d="M6 26V6M6 26h20M11 21v-5M16 21v-9M21 21v-7"/></svg></span><i></i><em>Shop dashboard</em></button>
+              </div>
             </div>
-            <div class="detail">
-              <div class="d-shot"><div class="d-top"></div><div class="d-cards"><i></i><i></i><i></i></div></div>
-              <div class="d-body"><b>Book Club</b><span class="live"><i></i>Running &middot; up 3 days</span><div class="d-addr"><code>192.168.1.20:8100</code><code>100.101.4.7:8100</code></div><div class="d-btns"><span class="pri">Open</span><span>Restart</span><span>Stop</span><span>Logs</span><span>Edit</span></div></div>
+            <div class="detail" data-detail>
+              <div class="d-url"><span class="lock"></span><span data-durl>192.168.1.20:8100</span></div>
+              <div class="d-shot" data-shot>
+                <!-- Book Club -->
+                <div class="scr scr-book" data-scr="book">
+                  <div class="ab-head"><b>Book Club</b><nav><span class="on">This month</span><span>Members</span><span>Vote</span></nav></div>
+                  <div class="ab-main">
+                    <div class="cover"><span>The<br>Midnight<br>Library</span><small>Matt Haig</small></div>
+                    <div class="ab-info"><small>THIS MONTH'S READ</small><b>The Midnight Library</b><span>Meeting Thursday, 7 pm &middot; Anna's place</span><span class="going">6 going &middot; 2 maybe</span>
+                      <div class="vote"><small>NEXT MONTH, VOTE</small>
+                        <div class="vr"><span>Project Hail Mary</span><i class="w62"></i><em>62%</em></div>
+                        <div class="vr"><span>Lessons in Chemistry</span><i class="w25"></i><em>25%</em></div>
+                        <div class="vr"><span>Tomorrow, and Tomorrow</span><i class="w13"></i><em>13%</em></div>
+                      </div></div>
+                  </div>
+                </div>
+                <!-- Package tracker -->
+                <div class="scr scr-track" data-scr="track">
+                  <div class="pt-head"><b>Packages</b><span>3 on the way &middot; 12 delivered this month</span></div>
+                  <div class="pt-rows">
+                    <div class="pt-r"><b>Desk lamp</b><span>UPS &middot; 1Z84A…</span><em class="go">Out for delivery</em></div>
+                    <div class="pt-r"><b>Printer ink</b><span>USPS &middot; 9400…</span><em class="mv">In transit &middot; Fri</em></div>
+                    <div class="pt-r"><b>Birthday gift</b><span>FedEx &middot; 7712…</span><em class="mv">In transit &middot; Mon</em></div>
+                    <div class="pt-r"><b>Running shoes</b><span>UPS &middot; 1Z91C…</span><em class="ok">Delivered Tue</em></div>
+                    <div class="pt-r"><b>Phone case</b><span>Amazon &middot; TBA3…</span><em class="ok">Delivered Mon</em></div>
+                  </div>
+                </div>
+                <!-- Family recipes -->
+                <div class="scr scr-food" data-scr="food">
+                  <div class="fr-head"><b>Family recipes</b><span class="search">Search 84 recipes</span></div>
+                  <div class="fr-tags"><span class="on">All</span><span>Dinner</span><span>Baking</span><span>Holidays</span></div>
+                  <div class="fr-cards">
+                    <div class="fr-c"><b>Grandma's lasagna</b><span>1 h 20 &middot; serves 8</span><small>from Grandma Rose</small></div>
+                    <div class="fr-c"><b>Sunday pancakes</b><span>25 min &middot; serves 4</span><small>from Dad</small></div>
+                    <div class="fr-c"><b>Slow-cooker chili</b><span>6 h &middot; serves 6</span><small>from Uncle Joe</small></div>
+                    <div class="fr-c"><b>Lemon bars</b><span>50 min &middot; 16 bars</span><small>from Aunt May</small></div>
+                  </div>
+                </div>
+                <!-- Shop dashboard -->
+                <div class="scr scr-shop" data-scr="shop">
+                  <div class="sd-head"><b>Shop dashboard</b><span>Today</span></div>
+                  <div class="sd-kpi"><div><small>Sales</small><b>$1,284</b><em>+12%</em></div><div><small>Orders</small><b>37</b><em>+4</em></div><div><small>Low stock</small><b>5</b><em class="w">items</em></div></div>
+                  <div class="sd-chart"><i class="h40"><span>Mon</span></i><i class="h55"><span>Tue</span></i><i class="h48"><span>Wed</span></i><i class="h70"><span>Thu</span></i><i class="h62"><span>Fri</span></i><i class="h90"><span>Sat</span></i><i class="h35"><span>Sun</span></i></div>
+                </div>
+                <!-- states over the app -->
+                <div class="ov ov-off" data-ov="off"><svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><b>Stopped</b><small>Start it to bring it back online</small></div>
+                <div class="ov ov-busy" data-ov="busy"><span class="spin big"></span><b data-busyw>Starting…</b></div>
+                <pre class="ov ov-logs" data-ov="logs"></pre>
+                <div class="ov ov-edit" data-ov="edit"><label>Name<span data-ename>Book Club</span></label><label>Folder<span data-efolder>C:\Apps\book-club</span></label><label>Command<span data-ecmd>npm start</span></label><label>Port<span data-eport>8100</span></label><label class="chk"><i></i>Keep it running (starts with this computer, comes back after a crash)</label></div>
+              </div>
+              <div class="d-body">
+                <div class="d-name"><b data-dname>Book Club</b><span class="live" data-dstate><i></i>Running &middot; up 3 days</span></div>
+                <div class="d-addr" data-daddr></div>
+                <div class="d-btns" data-dbtns></div>
+              </div>
+              <div class="d-toast" data-dtoast role="status" aria-live="polite"></div>
             </div>
           </div>
           <h3>Everything you run, at a glance</h3>
-          <p>Home is a wall of your apps, each with its own logo, found by itself in your project. A dot tells you it is up. Click one for a live view of the app, its addresses, its logs and every control: start, stop, restart, edit.</p>
+          <p>Home is a wall of your apps, each with its own logo, found by itself in your project. A dot tells you it is up. Click one for a live view of the app, its addresses, its logs and every control: start, stop, restart, edit. Go on, try it above.</p>
         </article>
 
         <article class="feat reveal">
