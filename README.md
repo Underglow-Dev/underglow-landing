@@ -15,7 +15,7 @@ The app for builders: people who make small apps and want to use them easily. Bu
 running on your own computer (UnderGlow's hosting). Hosting is the main story.
 
 - `index.html`: hero (drawn Home screen: server logos + a phone opening them), who it is for, the loop (ask, build, test, keep running),
-  hosting features, the usual way vs. UnderGlow, building with AI, pricing ($20/month, one plan), FAQ, waitlist.
+  hosting features, the usual way vs. UnderGlow, building with AI, pricing (Self-hosted, $24/month), FAQ, waitlist.
 - `style.css`: every page's styles (home and legal). No inline styles or scripts: the pages' CSP forbids them (`img-src 'self' data:` for the small icons).
 - `site.js`: scroll reveals, header shadow, the hero's hover walk across the servers. No tracking, respects reduced motion.
 - `og-image.png`: the link preview picture (1200x630) for social sites and YouTube.

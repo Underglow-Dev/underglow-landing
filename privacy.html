@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'">
-<title>Privacy · UnderGlow</title>
+<title>Privacy policy · UnderGlow</title>
 <meta name="description" content="How UnderGlow handles your account details and your projects.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -13,28 +13,45 @@
 <body>
 <header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="btn small" href="index.html#waitlist">Join the waitlist</a></nav></header>
 <main class="wrap doc">
-  <h1>Privacy</h1>
-  <p class="meta">Draft for the early beta. Last updated 27 November 2026.</p>
-  <div class="box">The short version: your projects stay on your computer. This website keeps anonymous visit counts and, if you join the waitlist, your email. We keep your account details so you can sign in, and the app talks to a few outside services to work. This is a working draft that has not yet been reviewed by a lawyer.</div>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated 30 November 2026.</p>
+  <div class="box">The short version: your projects stay on your computer. We keep what we need to run your account and your plan, payments go through Stripe, and this website keeps anonymous visit counts and, if you join the waitlist, your email. No ads, no ad trackers, and we never sell your data.</div>
+
+  <h2>Who we are</h2>
+  <p>UnderGlow is operated by Jobkit360 LLC. We are responsible for the personal data described here. Contact: <a href="mailto:tanner@underglow.dev">tanner@underglow.dev</a>.</p>
 
   <h2>What stays on your computer</h2>
-  <p>Your project files, agent chats and settings are stored on the computer that runs UnderGlow. We do not upload your project folders to our servers.</p>
+  <p>Your project files, agent chats, hosted apps and settings are stored on the computers that run UnderGlow. We do not upload your project folders to our servers.</p>
 
   <h2>What we keep about you</h2>
   <ul>
-    <li><strong>Account:</strong> your email address and a securely stored (hashed) password, kept by our sign-in provider.</li>
-    <li><strong>Plan status:</strong> which plan or access your account has, so the app knows what to unlock.</li>
-    <li><strong>Payments:</strong> if paid plans are offered, payment is handled by Stripe. We do not see or store your full card number.</li>
-    <li><strong>Emails:</strong> we send sign-in and account emails (such as confirming your address or resetting a password) through an email provider.</li>
+    <li><strong>Account:</strong> your email address and a securely stored (hashed) password, kept by our sign-in and database provider.</li>
+    <li><strong>Plan and billing status:</strong> which plan you have, whether it is active, when it renews, and your Stripe customer and subscription IDs, so the app knows what to unlock.</li>
+    <li><strong>Payments:</strong> handled by Stripe. Stripe collects your card details and billing address (needed for sales tax). We never see or store your full card number. Stripe's own <a href="https://stripe.com/privacy">privacy policy</a> covers what it keeps.</li>
+    <li><strong>Your computers:</strong> if you connect several computers, the names you give them and the private network (from Tailscale) that links them, so they can reach each other.</li>
+    <li><strong>Emails:</strong> we send account emails (confirming your address, resetting a password) and important notices about your plan.</li>
   </ul>
 
-  <h2>Services the app and this website talk to</h2>
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To run your account, sign you in and provide the app (our contract with you).</li>
+    <li>To bill you and keep records the law requires (contract and legal duty).</li>
+    <li>To keep the service secure and prevent abuse (legitimate interest).</li>
+    <li>To email you about UnderGlow if you joined the waitlist (your consent; you can withdraw it any time).</li>
+  </ul>
+
+  <h2>Services we use</h2>
   <table>
     <tr><th>Service</th><th>Why</th></tr>
-    <tr><td>Sign-in provider</td><td>Sign-in and account records, from the app</td></tr>
+    <tr><td>Supabase</td><td>Sign-in, account and plan records, the waitlist</td></tr>
+    <tr><td>Stripe</td><td>Payments, invoices, sales tax, the billing page</td></tr>
+    <tr><td>Resend</td><td>Sending account emails</td></tr>
+    <tr><td>Tailscale</td><td>The private network between your own computers, if you connect more than one</td></tr>
+    <tr><td>GitHub</td><td>Hosting the app's installer and updates</td></tr>
+    <tr><td>Render</td><td>Hosting this website</td></tr>
     <tr><td>Anthropic (Claude)</td><td>Your agents run through Claude Code on your own Claude account. What an agent reads from your project to do its job is sent to that service under their terms and privacy policy, not ours</td></tr>
-    <tr><td>Stripe</td><td>Payments, if you buy a plan</td></tr>
   </table>
+  <p>These providers may process data in the United States and other countries. We only share what each one needs to do its job.</p>
 
   <h2>This website</h2>
   <p>We keep simple, anonymous visit counts so we can tell which version of the page works best. For each visit we record:</p>
@@ -43,22 +60,30 @@
     <li>which headline version you were shown</li>
     <li>where you came from: the referring site and any campaign tag in the link (such as utm_source)</li>
   </ul>
-  <p>This is not linked to your name or email. Your browser remembers which headline you saw (in its local storage) so it stays the same; we set no cookies.</p>
-  <p><strong>If you join the waitlist</strong>, we also store your email address and any optional answers you give (such as what you would pay), together with the headline and source above. We use it only to tell you about UnderGlow and to understand demand. The data is stored with our database provider, Supabase.</p>
-  <p>No advertising or ad trackers, and we never sell your data. Our host may keep ordinary server logs (such as IP address and page requested) for security and reliability. To be removed from the waitlist or have your data deleted, email us (below).</p>
+  <p>This is not linked to your name or email. Your browser remembers which headline you saw (in its local storage) so it stays the same; we set no cookies. The download page asks GitHub which version is newest, so GitHub sees that request.</p>
+  <p><strong>If you join the waitlist</strong>, we also store your email address and any optional answers you give, together with the headline and source above. We use it only to tell you about UnderGlow and to understand demand.</p>
+  <p>Our hosts may keep ordinary server logs (such as IP address and page requested) for security and reliability.</p>
 
-
-  <h2>Your choices</h2>
+  <h2>How long we keep it</h2>
   <ul>
-    <li>You can ask to see, correct or delete the account data we hold, and to close your account.</li>
-    <li>You can uninstall the app at any time. Your project files are never removed by doing so.</li>
+    <li>Account and plan records: while your account is open, and deleted within 30 days after you ask us to close it.</li>
+    <li>Payment and invoice records: as long as tax and accounting law requires (often up to 7 years), kept by Stripe.</li>
+    <li>Waitlist emails: until you ask to be removed, or once we have opened to everyone and told you.</li>
   </ul>
 
+  <h2>Your choices and rights</h2>
+  <ul>
+    <li>You can ask to see, correct, export or delete the personal data we hold, and to close your account. Depending on where you live you may have further rights, including to complain to your data protection authority.</li>
+    <li>You can unsubscribe from non-essential emails at any time.</li>
+    <li>You can uninstall the app at any time. Your project files are never removed by doing so.</li>
+  </ul>
+  <p>UnderGlow is not meant for children under 16, and we do not knowingly collect their data.</p>
+
   <h2>Changes</h2>
-  <p>If this page changes in a way that matters, we will update the date above.</p>
+  <p>If this policy changes in a way that matters, we will update the date above and tell account holders by email or in the app.</p>
 
   <h2>Contact</h2>
-  <p>Privacy questions and requests: <a href="mailto:tanner@underglow.dev">tanner@underglow.dev</a></p>
+  <p>Jobkit360 LLC. Privacy questions and requests: <a href="mailto:tanner@underglow.dev">tanner@underglow.dev</a></p>
 </main>
 <footer><nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
 </body>
