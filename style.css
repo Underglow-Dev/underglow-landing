@@ -432,3 +432,10 @@ footer a { text-decoration: none; color: var(--muted); } footer a:hover { color:
 .auth-links a, .auth-fine a { color: var(--cyan); }
 .auth-fine { margin: 18px 0 0; font-size: 13px; color: var(--dim); }
 .auth [hidden] { display: none !important; }
+
+/* connected.html: where a connector sign-in ends */
+.done { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; max-width: 460px; }
+.done-mark { width: 56px; height: 56px; margin: 18px 0 6px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 12px 36px -8px rgba(168,85,247,.6); }
+.done-mark.bad { background: #3a2a2e; box-shadow: none; color: #ffb4b4; }
+.done h1 { font-size: 1.5rem; margin: 4px 0; }
+.done p { color: var(--muted, #aeaebe); margin: 0; }
