@@ -1,6 +1,9 @@
 # UnderGlow landing
 
-Served by `server.mjs` (Render web service, free plan). Locked until launch.
+**underglow.dev** is the Render static site `underglow-web` (public, deploys from `main`). Build command:
+`mkdir -p public && cp *.html *.css *.js *.svg *.woff2 robots.txt public/` (publish folder `public`). A new top-level file type must be added there.
+
+`server.mjs` is the password-gated copy (Render web service `underglow-site`, free plan, its onrender.com address only).
 
 - Password: set `LANDING_PASSWORD` in the Render dashboard (any username). Unset = 401 for everyone.
 - Launch: set `LANDING_PUBLIC=1` (removes the gate and noindex). Then consider a paid plan (free plan sleeps after 15 min idle; first visit takes ~30 s).
