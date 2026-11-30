@@ -1,7 +1,7 @@
 # UnderGlow landing
 
 **underglow.dev** is the Render static site `underglow-web` (public, deploys from `main`). Build command:
-`mkdir -p public && cp *.html *.css *.js *.svg *.woff2 robots.txt public/` (publish folder `public`). A new top-level file type must be added there.
+`mkdir -p public && cp *.html *.css *.js *.svg *.woff2 robots.txt public/ && (cp *.png public/ 2>/dev/null || true)` (publish folder `public`). A new top-level file type must be added there.
 
 `server.mjs` is the password-gated copy (Render web service `underglow-site`, free plan, its onrender.com address only).
 
@@ -18,7 +18,8 @@ running on your own computer (UnderGlow's hosting). Hosting is the main story.
   hosting features, the usual way vs. UnderGlow, building with AI, pricing ($20/month, one plan), FAQ, waitlist.
 - `style.css`: every page's styles (home and legal). No inline styles or scripts: the pages' CSP forbids them (`img-src 'self' data:` for the small icons).
 - `site.js`: scroll reveals, header shadow, the hero's hover walk across the servers. No tracking, respects reduced motion.
-- `waitlist.js`: the waitlist forms and one page view per visit (Supabase, publishable key, variant `builders`).
+- `og-image.png`: the link preview picture (1200x630) for social sites and YouTube.
+- `waitlist.js`: the waitlist forms and one page view per visit (Supabase, publishable key, variant `builders`). Each new signup is rate limited and emailed by the database (trigger + edge function `waitlist-mail`, UnderGlow repo `docs/waitlist.md`).
 - `geist.woff2`: the typeface (SIL OFL, listed on `credits.html`).
 - Legal: `terms.html`, `privacy.html`, `credits.html`. Plain-language drafts: have a lawyer review them and add real contact details before launch.
   The server also serves `/terms` etc. without `.html`.
