@@ -3,104 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ncqgxouiekxpiqxnmdwo.supabase.co; base-uri 'none'; form-action 'self'">
-<title>UnderGlow: AI builds it, you test it right in the app</title>
-<meta name="description" content="UnderGlow is a desktop app where AI agents build your app or website. Every change comes with a test link. Try it in the built-in browser, then approve it or send it back. $20 a month. Join the waitlist.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ncqgxouiekxpiqxnmdwo.supabase.co; base-uri 'none'; form-action 'self'">
+<title>UnderGlow: build small apps with AI, keep them running on your own computer</title>
+<meta name="description" content="UnderGlow is the desktop app for builders. AI agents build your app in your own folders, you test every change in the built-in browser, and one click keeps it running on your computer, ready on your phone and laptop. No cloud bill, no deploys. $20 a month.">
 <meta name="theme-color" content="#07070f">
-<meta property="og:title" content="UnderGlow: AI builds it, you test it right in the app">
-<meta property="og:description" content="Every change comes with a test link. Try it in the built-in browser, then approve or deny. $20 a month.">
+<meta property="og:title" content="UnderGlow: build it with AI, keep it running on your own computer">
+<meta property="og:description" content="The app for builders who make small apps. Build with AI, test every change, then keep it running for your phone, laptop and team. No cloud bill, no deploys.">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="demo.css">
-<link rel="stylesheet" href="waitlist.css">
-<link rel="preload" href="app/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="app/fonts/symbols.woff2" as="font" type="font/woff2" crossorigin>
-<script src="site.js"></script>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34">UnderGlow</a>
-  <nav aria-label="Main"><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#pricing">Pricing</a><a class="btn small" href="#waitlist">Join the waitlist</a></nav>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a>
+  <nav aria-label="Main"><a class="hide-s" href="#hosting">Hosting</a><a class="hide-s" href="#build">Building</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="#faq">FAQ</a><a class="btn small" href="#waitlist">Join the waitlist</a></nav>
 </header>
+
 <main id="main">
-  <div class="hero-bg" aria-hidden="true"><i class="glow a" data-speed=".12"></i><i class="glow b" data-speed=".2"></i><i class="glow c" data-speed=".08"></i></div>
-  <div class="wrap hero hero2">
-    <div class="h2-copy">
-      <span class="tag"><i></i>Early access &middot; we are building it now</span>
-      <h1 id="h1">Your AI builds it.<br><span class="grad">You test it right here.</span></h1>
-      <script src="ab.js"></script>
-      <p class="lead">UnderGlow is a desktop app where AI agents build your app or website. When a change is ready, you get a test link. Open it in the built-in browser, click around, then approve it or send it back.</p>
-      <form class="wl wl-hero" data-wl novalidate>
-        <div class="wl-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn big" type="submit">Join the waitlist</button></div>
-        <p class="wlmsg" role="status" aria-live="polite">Free to join. One email when your spot opens.</p>
-      </form>
-      <p class="wlcount" data-wlcount hidden></p>
-      <ul class="proof"><li>A test link for every change</li><li>Built-in browser</li><li>$20 a month, one plan</li></ul>
-    </div>
-    <div class="h2-vis" aria-hidden="true">
-      <div class="hw">
-        <div class="hw-bar"><i></i><i></i><i></i><span>UnderGlow &middot; Test</span><em>Ready to test</em></div>
-        <div class="wb-screen">
-          <div class="wb-log"><span>&check; Built the new signup page</span><span class="run">&#9679; Test link ready: try it below</span></div>
-          <div class="wb-url">Signup page &middot; test link</div>
-          <div class="wb-page"><b></b><b class="s"></b><b class="s"></b><span class="wb-btn">Create account</span><i class="wb-cursor"></i></div>
-          <div class="tl-act"><span class="ok">Approve</span><span>Send it back</span></div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i><i class="grid-floor"></i></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="tag"><i></i>The app for builders &middot; early access</span>
+        <h1>Build small apps with AI.<br><span class="grad">Keep them running.</span></h1>
+        <p class="lead">UnderGlow is a desktop app for people who make their own apps. AI agents build them in your folders, you try every change in the built-in browser, and one click keeps the finished app running on your computer, ready on your phone and laptop.</p>
+        <form class="wl" data-wl novalidate>
+          <div class="wl-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn big" type="submit">Join the waitlist</button></div>
+          <p class="wlmsg" role="status" aria-live="polite">Free to join. One email when your spot opens.</p>
+        </form>
+        <p class="wlcount" data-wlcount hidden></p>
+        <ul class="proof"><li>Runs on your own computer</li><li>No cloud bill, no deploys</li><li>$20 a month, one plan</li></ul>
+      </div>
+
+      <!-- the app, drawn -->
+      <div class="hero-vis" aria-hidden="true">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>UnderGlow &middot; Home</span><em class="clock">9:41 AM</em></div>
+          <div class="win-body">
+            <div class="stats">
+              <div class="stat ok"><b><span data-up>5</span><small> / 5</small></b><span>apps online</span></div>
+              <div class="stat on"><b>2</b><span>agents building</span></div>
+              <div class="stat"><b>0</b><span>need you</span></div>
+            </div>
+            <div class="srv-h"><b>Your servers</b><span>all online</span></div>
+            <div class="srv-grid" data-grid>
+              <div class="srv" data-name="Book Club" data-port="8100" data-up="Up 3 days"><span class="lg lg-book"><svg viewBox="0 0 32 32"><path d="M7 8h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H7zM25 8h-5a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H25z"/></svg></span><i class="dot"></i></div>
+              <div class="srv" data-name="Package tracker" data-port="8101" data-up="Up 26 hours"><span class="lg lg-box"><svg viewBox="0 0 32 32"><path d="M16 5l10 5.5v11L16 27 6 21.5v-11zM6 10.5 16 16l10-5.5M16 16v11"/></svg></span><i class="dot"></i></div>
+              <div class="srv" data-name="Family recipes" data-port="8102" data-up="Up 9 days"><span class="lg lg-pot"><svg viewBox="0 0 32 32"><path d="M6 14h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6zM4 14h24M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></span><i class="dot"></i></div>
+              <div class="srv" data-name="Shop dashboard" data-port="8103" data-up="Up 2 hours"><span class="lg lg-chart"><svg viewBox="0 0 32 32"><path d="M6 26V6M6 26h20M11 21v-5M16 21v-9M21 21v-7"/></svg></span><i class="dot"></i></div>
+              <div class="srv" data-name="Discord bot" data-port="8104" data-up="Up 5 days"><span class="lg lg-bot"><svg viewBox="0 0 32 32"><rect x="7" y="11" width="18" height="13" rx="4"/><path d="M16 6v5M12 17h.01M20 17h.01M4 17v3M28 17v3"/></svg></span><i class="dot"></i></div>
+              <div class="srv add"><span class="plus">+</span></div>
+            </div>
+            <div class="tip" data-tip><b>Book Club</b><span>Up 3 days &middot; port 8100</span></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="ph-notch"></div>
+          <div class="ph-url"><span class="lock"></span><span data-addr>192.168.1.20:8100</span></div>
+          <div class="ph-app" data-phone>
+            <div class="pa-head" data-ptitle>Book Club</div>
+            <div class="pa-cards"><i></i><i></i><i></i><i></i></div>
+            <div class="pa-line"></div><div class="pa-line s"></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="band alt">
-  <section id="how" class="wrap">
-    <p class="eyebrow reveal">How it works</p>
-    <h2 class="big reveal">Build, test, approve. <span class="grad">All in one app.</span></h2>
-    <div class="steps">
-      <div class="step tool reveal"><h3>Ask for a change</h3><p>Tell an agent what to build or fix, in plain words. It works on your project, on your computer.</p></div>
-      <div class="step tool reveal"><h3>Get a test link</h3><p>When it is done, you get a link. It opens in the browser built into UnderGlow, so there is nothing else to open or set up.</p></div>
-      <div class="step tool reveal"><h3>Approve or deny</h3><p>Click around and try it. If it works, approve it. If not, send it back with a note and the agent fixes it.</p></div>
-    </div>
-  </section>
-  </div>
-
-  <section id="pricing" class="wrap center-t">
-    <p class="eyebrow reveal">Pricing</p>
-    <h2 class="big reveal">One plan. $20 a month.</h2>
-    <p class="sub reveal">Everything included. You pay for the app only: no credits, no usage fees. It uses the AI account you already have.</p>
-    <div class="price one">
-      <div class="plan hot reveal"><h3>UnderGlow</h3><div class="p">$20 <small>/ month</small></div><ul><li>AI agents that build in your project</li><li>A test link for every change</li><li>Built-in browser to try it</li><li>Approve or send back in one click</li></ul><a class="btn" href="#waitlist">Join the waitlist</a></div>
-    </div>
-    <p class="fineprint reveal">Planned price, subject to change. Nothing is for sale or charged today.</p>
   </section>
 
+  <!-- WHO -->
+  <section class="who wrap">
+    <p class="who-t reveal">Made for the apps builders make for themselves, their family, their shop and their team</p>
+    <ul class="chips reveal">
+      <li>Inventory tracker</li><li>Family recipe site</li><li>Discord bot</li><li>Client portal</li><li>Shop dashboard</li><li>Home automation panel</li><li>Book club app</li><li>Internal tools</li><li>Side projects</li>
+    </ul>
+  </section>
+
+  <!-- LOOP -->
+  <section class="band" id="loop">
+    <div class="wrap">
+      <p class="eyebrow reveal">From idea to always on</p>
+      <h2 class="big reveal">One app for the whole trip.<br><span class="grad">Idea, build, test, running.</span></h2>
+      <div class="loop">
+        <article class="lp reveal">
+          <div class="lp-vis"><div class="bubble you">Make a book club app. Members, this month's book, a vote for next month.</div><div class="bubble ai"><i class="spin"></i>On it. Building in Book Club…</div></div>
+          <span class="n">1</span><h3>Ask for it</h3><p>Tell an agent what you want, in plain words. It works in your project folder, on your computer, with the AI account you already have.</p>
+        </article>
+        <article class="lp reveal">
+          <div class="lp-vis"><div class="files"><span class="f done">server.js</span><span class="f done">members.js</span><span class="f done">vote.html</span><span class="f run">style.css</span></div><div class="bar"><i></i></div></div>
+          <span class="n">2</span><h3>Watch it build</h3><p>See what every agent is doing, live. Several can work at once, each on its own branch, so nothing steps on anything else.</p>
+        </article>
+        <article class="lp reveal">
+          <div class="lp-vis"><div class="testcard"><div class="tc-url">Book Club &middot; test link</div><div class="tc-page"><b></b><b class="s"></b></div><div class="tc-act"><span class="ok">Looks good</span><span>Needs work</span></div></div></div>
+          <span class="n">3</span><h3>Test it right there</h3><p>Every change comes with a test link that opens in the built-in browser. Click around. Approve it, or send it back with a note.</p>
+        </article>
+        <article class="lp reveal">
+          <div class="lp-vis"><div class="keep"><span class="lg lg-book small"><svg viewBox="0 0 32 32"><path d="M7 8h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H7zM25 8h-5a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H25z"/></svg></span><div><b>Book Club</b><span class="live"><i></i>Running &middot; port 8100</span></div></div><div class="keep-btn">Keep it running</div></div>
+          <span class="n">4</span><h3>Keep it running</h3><p>Happy with it? One click and it stays on: it starts with your computer, comes back if it crashes, and opens on every device you own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSTING -->
+  <section id="hosting" class="hosting">
+    <div class="wrap">
+      <p class="eyebrow reveal">Hosting, built in</p>
+      <h2 class="big reveal">Your computer is the server.<br><span class="grad">No cloud account, no deploy step.</span></h2>
+      <p class="sub reveal">Most small apps never need the cloud. They need to be on when you reach for them. UnderGlow turns the computer you already have into a quiet, always-on home for everything you build.</p>
+
+      <div class="feat-grid">
+        <article class="feat wide reveal">
+          <div class="fv fv-dash">
+            <div class="mini-grid">
+              <span class="m ok"><span class="lg lg-book"><svg viewBox="0 0 32 32"><path d="M7 8h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H7zM25 8h-5a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H25z"/></svg></span><i></i></span>
+              <span class="m ok"><span class="lg lg-box"><svg viewBox="0 0 32 32"><path d="M16 5l10 5.5v11L16 27 6 21.5v-11zM6 10.5 16 16l10-5.5M16 16v11"/></svg></span><i></i></span>
+              <span class="m ok"><span class="lg lg-pot"><svg viewBox="0 0 32 32"><path d="M6 14h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6zM4 14h24M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></span><i></i></span>
+              <span class="m off"><span class="lg lg-chart"><svg viewBox="0 0 32 32"><path d="M6 26V6M6 26h20M11 21v-5M16 21v-9M21 21v-7"/></svg></span><i></i></span>
+            </div>
+            <div class="detail">
+              <div class="d-shot"><div class="d-top"></div><div class="d-cards"><i></i><i></i><i></i></div></div>
+              <div class="d-body"><b>Book Club</b><span class="live"><i></i>Running &middot; up 3 days</span><div class="d-addr"><code>192.168.1.20:8100</code><code>100.101.4.7:8100</code></div><div class="d-btns"><span class="pri">Open</span><span>Restart</span><span>Stop</span><span>Logs</span><span>Edit</span></div></div>
+            </div>
+          </div>
+          <h3>Everything you run, at a glance</h3>
+          <p>Home is a wall of your apps, each with its own logo, found by itself in your project. A dot tells you it is up. Click one for a live view of the app, its addresses, its logs and every control: start, stop, restart, edit.</p>
+        </article>
+
+        <article class="feat reveal">
+          <div class="fv fv-chat"><div class="bubble you">Host the book club app so the family can use it.</div><div class="bubble ai ok">Done. Book Club is running on port 8100 and starts with this computer.</div></div>
+          <h3>Just ask</h3>
+          <p>Say "keep it running" to an agent and it sets the app up for you. Or add it yourself: a name, a folder, a start command.</p>
+        </article>
+
+        <article class="feat reveal">
+          <div class="fv fv-uptime"><div class="tl"><i class="up"></i><i class="up"></i><i class="up"></i><i class="crash"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div><div class="tl-note"><span class="x">Crashed 3:12 AM</span><span class="ok">Back on its own in 1 s</span></div></div>
+          <h3>Always on, by itself</h3>
+          <p>Apps start when your computer starts and come back after a crash. If one keeps failing, it stops trying and tells you why.</p>
+        </article>
+
+        <article class="feat reveal">
+          <div class="fv fv-devices"><div class="dv"><span class="ic ic-phone"></span><code>192.168.1.20:8100</code><small>Local network</small></div><div class="dv"><span class="ic ic-laptop"></span><code>office-pc:8100</code><small>Computer name</small></div><div class="dv"><span class="ic ic-globe"></span><code>100.101.4.7:8100</code><small>Tailscale</small></div></div>
+          <h3>On every device you own</h3>
+          <p>Each app keeps a fixed address. Open it from your phone, your laptop or the shop tablet on the same network, or from anywhere through your own Tailscale. Click an address to copy it.</p>
+        </article>
+
+        <article class="feat reveal">
+          <div class="fv fv-stack"><code><b>npm start</b> &middot; Node</code><code><b>python app.py</b> &middot; Python</code><code><b>dotnet run</b> &middot; .NET</code><code><b>Serve a folder</b> &middot; a plain website</code></div>
+          <h3>Whatever you built it with</h3>
+          <p>Anything that answers on a port: Node, Python, Go, .NET and more. A folder of plain files works too; UnderGlow serves it for you.</p>
+        </article>
+
+        <article class="feat reveal">
+          <div class="fv fv-strays"><div class="st"><b>node</b><span>vite dev server &middot; port 5173</span><em>Stop</em><em class="k">Keep as app</em></div><div class="st"><b>python</b><span>flask &middot; port 5000 &middot; 2 days</span><em>Stop</em><em class="k">Keep as app</em></div></div>
+          <h3>Finds the strays</h3>
+          <p>Dev servers you forgot about, still holding a port? UnderGlow lists what else is running on your computer, so you can stop it, or keep it as an app.</p>
+        </article>
+
+        <article class="feat full reveal">
+          <div class="fv fv-wall"><span class="shield"></span><div><b>Allow on my network</b><span>Local network and Tailscale only</span></div></div>
+          <div><h3>Private by default</h3>
+          <p>One button lets your other devices through the Windows firewall, and only from your own network. Nothing is put on the public internet.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="band" id="compare">
+    <div class="wrap">
+      <p class="eyebrow reveal">Skip the deploy</p>
+      <h2 class="big reveal">The usual way vs. <span class="grad">the UnderGlow way</span></h2>
+      <div class="cmp reveal">
+        <div class="col old"><h3>Putting a small app online, the usual way</h3><ol><li>Pick a hosting company, make an account</li><li>Connect a repo and set up a build</li><li>Copy your settings into their dashboard</li><li>Push, wait, read the deploy log</li><li>Pay again for every app that needs to stay awake</li></ol></div>
+        <div class="col new"><h3>With UnderGlow</h3><ol><li>It is already on your computer</li><li>Click <b>Keep it running</b>, or ask an agent to</li><li>Settings live in one box next to the app</li><li>Change, test, approve: the running app is the new one</li><li>One plan, as many apps as your computer can run</li></ol></div>
+      </div>
+      <p class="fineprint reveal">For apps that must be on the public internet for strangers, a cloud host is still the right tool. UnderGlow is for everything else.</p>
+    </div>
+  </section>
+
+  <!-- BUILD -->
+  <section id="build" class="wrap">
+    <p class="eyebrow reveal">Building, with AI</p>
+    <h2 class="big reveal">AI agents that work where<br><span class="grad">your files already are</span></h2>
+    <div class="facts">
+      <div class="fact reveal"><span class="fi fi-folder"></span><h3>Your folders, your computer</h3><p>Agents work in the project folders you pick. Your code never leaves your machine for us.</p></div>
+      <div class="fact reveal"><span class="fi fi-key"></span><h3>The AI you already have</h3><p>UnderGlow runs Claude Code with your own account. You pay us for the app, nothing per message.</p></div>
+      <div class="fact reveal"><span class="fi fi-branch"></span><h3>Every task on its own branch</h3><p>Agents work side by side without clashing. You approve what goes in.</p></div>
+      <div class="fact reveal"><span class="fi fi-eye"></span><h3>A test link for every change</h3><p>Try it in the built-in browser before anything is kept. Nothing changes without you.</p></div>
+      <div class="fact reveal"><span class="fi fi-map"></span><h3>A roadmap that keeps itself</h3><p>Big goals on one board. Agents move them along as they finish work.</p></div>
+      <div class="fact reveal"><span class="fi fi-pc"></span><h3>All your computers, one app</h3><p>One computer runs everything. Your others connect to it, so you pick up where you left off.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="band center-t">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="big reveal">One plan. $20 a month.</h2>
+      <p class="sub reveal">Building and hosting included. No per-app fees, no credits, no usage bills.</p>
+      <div class="plan reveal">
+        <h3>UnderGlow</h3><div class="p">$20 <small>/ month</small></div>
+        <ul><li>AI agents that build in your projects</li><li>A test link for every change, built-in browser</li><li>Host as many apps as your computer can run</li><li>Reach them from your phone and laptop</li><li>All your computers in one app</li></ul>
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+      </div>
+      <p class="fineprint reveal">Planned price, subject to change. Nothing is for sale or charged today.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <section class="wrap" id="faq">
     <p class="eyebrow reveal">Questions</p>
     <h2 class="big reveal">Straight answers</h2>
-    <div class="facts reveal">
-      <div><h3>Is it ready?</h3><ul><li>Not yet. We are building it now. Waitlist members get in first, in the order they joined.</li></ul></div>
-      <div><h3>Which AI does it use?</h3><ul><li>It uses the AI account you already have. You stay in control of that account.</li></ul></div>
-      <div><h3>Does anything change without me?</h3><ul><li>No. You test each change and decide: approve it or send it back.</li></ul></div>
-      <div><h3>Where do my files live?</h3><ul><li>On your own computer. We do not host your projects.</li></ul></div>
+    <div class="qa">
+      <details class="reveal"><summary>Is it ready?</summary><p>Not for everyone yet. We use it every day to build and run our own apps. Waitlist members get in first, in the order they joined.</p></details>
+      <details class="reveal"><summary>Where do my apps run?</summary><p>On your own computer. They answer on your home or office network, and from anywhere through Tailscale if you use it. They are not put on the public internet.</p></details>
+      <details class="reveal"><summary>What if my computer is off?</summary><p>Then your apps are off too. Most builders use a desktop that stays on. When it starts again, UnderGlow starts your apps by itself.</p></details>
+      <details class="reveal"><summary>What can I host?</summary><p>Anything that answers on a port (Node, Python, Go, .NET and more), or a folder of plain files. If it runs on your computer, UnderGlow can keep it running.</p></details>
+      <details class="reveal"><summary>Which AI does it use?</summary><p>Claude Code, with the AI account you already have. You stay in control of that account and its costs.</p></details>
+      <details class="reveal"><summary>Which computers does it run on?</summary><p>Windows today.</p></details>
     </div>
   </section>
 
+  <!-- CTA -->
   <section class="wrap" id="waitlist">
     <div class="final reveal">
-      <h2>Be first in when it opens</h2>
-      <p>$20 a month when it opens. Join the waitlist now: one email when your spot opens, no spam.</p>
-      <form id="wl" class="wl" data-wl novalidate>
-        <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn big" type="submit">Join the waitlist</button>
-        <p id="wlmsg" role="status" aria-live="polite"></p>
-        <p class="wlcount" data-wlcount hidden></p>
+      <div class="final-glow" aria-hidden="true"></div>
+      <h2>Build it today.<br><span class="grad">Use it tomorrow. Keep it running.</span></h2>
+      <p>$20 a month when it opens. Join the waitlist: one email when your spot opens, no spam.</p>
+      <form class="wl" data-wl novalidate>
+        <div class="wl-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn big" type="submit">Join the waitlist</button></div>
+        <p class="wlmsg" role="status" aria-live="polite"></p>
       </form>
+      <p class="wlcount" data-wlcount hidden></p>
     </div>
   </section>
-
 </main>
+
 <footer>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="24" height="24">UnderGlow</a>
   <nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="credits.html">Credits and licences</a></nav>
   <div>© <span id="year">2026</span> UnderGlow. Product and company names mentioned belong to their owners.</div>
 </footer>

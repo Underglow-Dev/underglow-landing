@@ -7,7 +7,7 @@
   const channel = (q.get('utm_source') || q.get('ref') || 'direct').slice(0, 40);
   const refHost = ((document.referrer.split('/')[2] || '-').replace(/^www\./, '')).slice(0, 40);
   const source = channel + '|r:' + refHost;
-  const variant = window.UG_VARIANT || '-';
+  const variant = 'builders'; // the page's message (was an A/B headline test)
 
   // One page view per visit (per tab session), to measure conversion by headline and source. No cookies, no personal data.
   try {
@@ -36,7 +36,7 @@
         const r = await fetch(BASE + 'waitlist', { method: 'POST', headers: { ...H, Prefer: 'return=minimal' },
           body: JSON.stringify({ email, would_pay: d.get('would_pay') || null, tool: (d.get('tool') || '').trim() || null, source: channel + '|v' + variant + '|r:' + refHost }) });
         if (r.ok || r.status === 409) {
-          document.querySelectorAll('form[data-wl]').forEach((x) => { x.innerHTML = '<p style="text-align:center;font-size:1.15em">You are on the list. We will email you when your spot opens.</p>'; });
+          document.querySelectorAll('form[data-wl]').forEach((x) => { x.innerHTML = '<p class="wl-done">You are on the list. We will email you when your spot opens.</p>'; });
         } else { msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false; }
       } catch { msg.textContent = 'Network problem. Please try again.'; btn.disabled = false; }
     });

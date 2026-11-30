@@ -6,20 +6,23 @@ Served by `server.mjs` (Render web service, free plan). Locked until launch.
 - Launch: set `LANDING_PUBLIC=1` (removes the gate and noindex). Then consider a paid plan (free plan sleeps after 15 min idle; first visit takes ~30 s).
 - `locked/` is the placeholder published by the old static site `underglow-landing` so its onrender.com URL stays closed.
 
-Pages: `index.html` (home), `terms.html`, `privacy.html`, `credits.html` (third-party credits). `site.js` = scroll animations (respects reduced motion, no tracking). The server also serves `/terms` etc. without `.html`.
-Legal pages are plain-language drafts: have a lawyer review them and add real contact details before launch.
-Preview inside UnderGlow: use the built-in Preview site (serves the `website/` folder of the agent's own folder; a branch worktree is not served, see docs notes).
+## The page
 
-## The app preview on the landing page
+The app for builders: people who make small apps and want to use them easily. Build with AI agents, test every change, then keep the app
+running on your own computer (UnderGlow's hosting). Hosting is the main story.
 
-The animated screens on the page are the real UnderGlow app, not drawings of it. `website/app/` holds a copy of the app's own files
-(stylesheets, scripts, markup) running on made-up sample data: a pretend "Storefront" project, three bots and a few agents. Nothing in it is
-a real account, project, computer or port.
+- `index.html`: hero (drawn Home screen: server logos + a phone opening them), who it is for, the loop (ask, build, test, keep running),
+  hosting features, the usual way vs. UnderGlow, building with AI, pricing ($20/month, one plan), FAQ, waitlist.
+- `style.css`: every page's styles (home and legal). No inline styles or scripts: the pages' CSP forbids them (`img-src 'self' data:` for the small icons).
+- `site.js`: scroll reveals, header shadow, the hero's hover walk across the servers. No tracking, respects reduced motion.
+- `waitlist.js`: the waitlist forms and one page view per visit (Supabase, publishable key, variant `builders`).
+- `geist.woff2`: the typeface (SIL OFL, listed on `credits.html`).
+- Legal: `terms.html`, `privacy.html`, `credits.html`. Plain-language drafts: have a lawyer review them and add real contact details before launch.
+  The server also serves `/terms` etc. without `.html`.
 
-- Rebuild it from the app's files: `node website/tools/build-demo-app.mjs`. It copies `public/`, adds the pinned-column grid
-  (`website/tools/pin-grid.patch`, from branch `pin-grid`; drop it once that is in the app), and installs the fake server
-  (`website/tools/demo-src/demo-mock.js`), the scene scripts (`demo-scenes.js`) and a stand-in Workbox screen (`rfb.js`).
-- Re-record the sample code map and workflow with the real scanners: make a project with `node website/tools/make-sample-project.mjs <empty folder>`,
-  run a throwaway UnderGlow on it (empty data folder, spare port), then `node website/tools/record-demo-data.mjs <url> <page id>`.
-- `website/demo.js` shows the scenes in frames (`app/index.html?scene=page|bot|workflow|map|workbox|roadmap|phone`). Each one loads only while on screen.
-- Test copy: `PORT=7870 LANDING_PUBLIC=1 NO_CACHE=1 node website/server.mjs` (NO_CACHE stops the browser keeping old files while you work).
+Everything on the page must be true of the app today: hosting runs on the user's own computer, reachable on their network and through their own
+Tailscale; nothing is put on the public internet.
+
+## Try it
+
+`PORT=7870 LANDING_PUBLIC=1 NO_CACHE=1 node server.mjs` (NO_CACHE stops the browser keeping old files while you work).
