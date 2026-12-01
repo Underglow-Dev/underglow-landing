@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a>
-  <nav aria-label="Main"><a class="hide-s" href="#hosting">Hosting</a><a class="hide-s" href="#build">Building</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="#faq">FAQ</a><a href="download.html">Download</a><a class="btn small" href="#waitlist">Join the waitlist</a></nav>
+  <nav aria-label="Main"><a class="hide-s" href="#hosting">Hosting</a><a class="hide-s" href="#build">Building</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="#faq">FAQ</a><a class="btn small" href="download.html">Download</a></nav>
 </header>
 
 <main id="main">
@@ -36,14 +36,10 @@
     <div class="hero-bg" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i><i class="grid-floor"></i></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <span class="tag"><i></i>The app for builders &middot; early access</span>
+        <span class="tag"><i></i>The app for builders &middot; now on Windows</span>
         <h1>Build small apps with AI.<br><span class="grad">Keep them running.</span></h1>
         <p class="lead">UnderGlow is a desktop app for people who make their own apps. AI agents build them in your folders, you try every change in the built-in browser, and one click keeps the finished app running on your computer, ready on your phone and laptop.</p>
-        <form class="wl" data-wl novalidate>
-          <div class="wl-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn big" type="submit">Join the waitlist</button></div>
-          <p class="wlmsg" role="status" aria-live="polite">Free to join. One email when your spot opens.</p>
-        </form>
-        <p class="wlcount" data-wlcount hidden></p>
+        <div class="hero-cta"><a class="btn big" href="download.html">Download for Windows</a><a class="btn big ghost" href="#pricing">See pricing</a></div>
         <ul class="proof"><li>Runs on your own computer</li><li>No cloud bill, no deploys</li><li>Self-hosted: $24 a month</li></ul>
       </div>
 
@@ -267,14 +263,29 @@
   <section id="pricing" class="band center-t">
     <div class="wrap">
       <p class="eyebrow reveal">Pricing</p>
-      <h2 class="big reveal">Self-hosted. $24 a month.</h2>
-      <p class="sub reveal">Building and hosting included. No per-app fees, no credits, no usage bills.</p>
-      <div class="plan reveal">
-        <h3>Self-hosted</h3><div class="p">$24 <small>/ month</small></div>
-        <ul><li>AI agents that build in your projects</li><li>A test link for every change, built-in browser</li><li>Host as many apps as your computer can run</li><li>Reach them from your phone and laptop</li><li>All your computers in one app</li></ul>
-        <a class="btn" href="#waitlist">Join the waitlist</a>
+      <h2 class="big reveal">Start at $24 a month.</h2>
+      <p class="sub reveal">Building and hosting included. No per-app fees, no credits, no usage bills. Pay yearly and get 2 months free.</p>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Self-hosted</h3><div class="p">$24 <small>/ month</small></div>
+          <p class="yr">or $240 a year</p>
+          <ul><li>AI agents that build in your projects</li><li>A test link for every change, built-in browser</li><li>Host as many apps as your computer can run</li><li>Reach them from your phone and laptop</li><li>All your computers in one app</li></ul>
+          <a class="btn" href="account.html?mode=signup">Get started</a>
+        </div>
+        <div class="plan soon reveal">
+          <h3>Cloud <span class="badge">Coming soon</span></h3><div class="p">$69 <small>/ month</small></div>
+          <p class="yr">or $690 a year</p>
+          <ul><li>Everything in Self-hosted</li><li>Your own cloud server with 4 GB, run for you</li><li>Apps and agents stay on when your computer is off</li><li>Joins your computers' private network</li></ul>
+          <span class="btn" aria-disabled="true">Coming soon</span>
+        </div>
+        <div class="plan soon reveal">
+          <h3>Cloud Pro <span class="badge">Coming soon</span></h3><div class="p">$129 <small>/ month</small></div>
+          <p class="yr">or $1,290 a year</p>
+          <ul><li>Everything in Cloud</li><li>A bigger cloud server with 8 GB</li><li>Room for more apps and more agents at once</li></ul>
+          <span class="btn" aria-disabled="true">Coming soon</span>
+        </div>
       </div>
-      <p class="fineprint reveal">Planned price, subject to change. Nothing is for sale or charged today.</p>
+      <p class="fineprint reveal">Prices in US dollars; sales tax is added where required. Cancel any time. Your Claude account is billed separately by Anthropic.</p>
     </div>
   </section>
 
@@ -283,9 +294,9 @@
     <p class="eyebrow reveal">Questions</p>
     <h2 class="big reveal">Straight answers</h2>
     <div class="qa">
-      <details class="reveal"><summary>Is it ready?</summary><p>Not for everyone yet. We use it every day to build and run our own apps. Waitlist members get in first, in the order they joined.</p></details>
+      <details class="reveal"><summary>How do I start?</summary><p>Download the app, create your account, and pick a plan inside the app. Payment goes through Stripe, and you can cancel any time from Manage billing.</p></details>
       <details class="reveal"><summary>Where do my apps run?</summary><p>On your own computer. They answer on your home or office network, and from anywhere through Tailscale if you use it. They are not put on the public internet.</p></details>
-      <details class="reveal"><summary>What if my computer is off?</summary><p>Then your apps are off too. Most builders use a desktop that stays on. When it starts again, UnderGlow starts your apps by itself.</p></details>
+      <details class="reveal"><summary>What if my computer is off?</summary><p>Then your apps are off too. Most builders use a desktop that stays on. When it starts again, UnderGlow starts your apps by itself. The Cloud plans, coming soon, run them on a server that never sleeps.</p></details>
       <details class="reveal"><summary>What can I host?</summary><p>Anything that answers on a port (Node, Python, Go, .NET and more), or a folder of plain files. If it runs on your computer, UnderGlow can keep it running.</p></details>
       <details class="reveal"><summary>Which AI does it use?</summary><p>Claude Code, with the AI account you already have. You stay in control of that account and its costs.</p></details>
       <details class="reveal"><summary>Which computers does it run on?</summary><p>Windows today.</p></details>
@@ -293,16 +304,12 @@
   </section>
 
   <!-- CTA -->
-  <section class="wrap" id="waitlist">
+  <section class="wrap" id="start">
     <div class="final reveal">
       <div class="final-glow" aria-hidden="true"></div>
       <h2>Build it today.<br><span class="grad">Use it tomorrow. Keep it running.</span></h2>
-      <p>$24 a month when it opens. Join the waitlist: one email when your spot opens, no spam.</p>
-      <form class="wl" data-wl novalidate>
-        <div class="wl-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn big" type="submit">Join the waitlist</button></div>
-        <p class="wlmsg" role="status" aria-live="polite"></p>
-      </form>
-      <p class="wlcount" data-wlcount hidden></p>
+      <p>Download UnderGlow for Windows, create your account, and start building. $24 a month, cancel any time.</p>
+      <p class="final-go"><a class="btn big" href="download.html">Download for Windows</a></p>
     </div>
   </section>
 </main>
