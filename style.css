@@ -446,3 +446,13 @@ footer a { text-decoration: none; color: var(--muted); } footer a:hover { color:
 .plan.soon .btn { background: rgba(255,255,255,.07); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line2); }
 .badge { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; color: #a5f3fc; background: rgba(34,211,238,.12); box-shadow: inset 0 0 0 1px rgba(34,211,238,.3); }
 @media (max-width: 1020px) { .plans { grid-template-columns: 1fr; max-width: 460px; } }
+
+/* account page: choose a plan */
+.auth-plan { margin-top: 4px; display: flex; flex-direction: column; gap: 10px; }
+.auth-plan p { margin: 0 0 6px; color: #c8c8d8; font-size: 15px; }
+.auth-plan .btn { width: 100%; }
+.auth-plan .btn.ghost { margin-top: 0; }
+.auth-plan .btn small { font-size: 12.5px; font-weight: 600; color: #6ee7b7; }
+.auth-plan .auth-fine { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
+.auth-next .btn.ghost { margin: 10px 0 0 8px; }
+.auth-steps { margin: 2px 0 0; font-size: 13px; color: var(--muted); }

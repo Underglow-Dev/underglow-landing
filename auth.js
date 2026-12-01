@@ -1,7 +1,7 @@
 // Account page: sign up, sign in, password reset and sign out, straight against Supabase Auth. The key below is Supabase's public (publishable) key.
 (() => {
   const URL_ = 'https://ncqgxouiekxpiqxnmdwo.supabase.co/auth/v1', KEY = 'sb_publishable_LCj5aMTnYa_i92t-gcL7cg_p8viWvyO', STORE = 'ug-session';
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), BILLING = 'https://ncqgxouiekxpiqxnmdwo.supabase.co/functions/v1/billing', OK = new Set(['active', 'trialing', 'past_due', 'comped']);
   const words = { invalid_credentials: 'Wrong email or password.', email_address_invalid: 'Check the email address.', email_not_confirmed: 'Confirm your email first: open the link we sent you.', user_already_exists: 'That email already has an account. Sign in instead.', email_exists: 'That email already has an account. Sign in instead.', weak_password: 'Choose a longer password (at least 10 characters).', validation_failed: 'Check the email and password.', over_email_send_rate_limit: 'An email was just sent. Wait a minute and try again.', over_request_rate_limit: 'Too many tries. Wait a moment and try again.', email_address_not_authorized: "Password reset email isn't available for this address yet.", same_password: 'Choose a password different from the current one.' };
   async function api(path, { method = 'POST', body, token } = {}) {
     let r;
@@ -22,7 +22,7 @@
   const say = (t, bad) => { $('msg').textContent = t || ''; $('msg').className = bad ? 'bad' : t ? 'good' : ''; };
   const MODES = {
     signin: { title: 'Sign in', sub: 'Use your UnderGlow account.', go: 'Sign in', pass: 'current-password', links: [['signup', 'Create an account'], ['forgot', 'Forgot password?']] },
-    signup: { title: 'Create your account', sub: 'One account for the UnderGlow app.', go: 'Create my account', perks: true, pass: 'new-password', links: [['signin', 'Already have an account? Sign in']] },
+    signup: { title: 'Create your account', sub: 'One account for the website and the UnderGlow app.', steps: true, go: 'Create my account', perks: true, pass: 'new-password', links: [['signin', 'Already have an account? Sign in']] },
     forgot: { title: 'Reset your password', sub: "We'll email you a link.", go: 'Send reset link', noPass: true, links: [['signin', 'Back to sign in']] },
     confirm: { title: 'Check your email', sub: 'Open the link we sent you to finish creating your account.', go: 'Resend email', noPass: true, links: [['signin', 'Back to sign in']] },
     recovery: { title: 'Choose a new password', sub: 'At least 10 characters.', go: 'Save password', pass: 'new-password', noEmail: true, links: [] },
@@ -30,15 +30,32 @@
   let mode = 'signin';
   function show(m) {
     mode = m; const c = MODES[m]; say('');
-    $('form').hidden = false; $('out').hidden = true; $('next').hidden = true; $('title').textContent = c.title; $('sub').textContent = c.sub; $('go').textContent = c.go;
+    $('form').hidden = false; $('out').hidden = true; $('next').hidden = true; $('plan').hidden = true; $('steps').hidden = !c.steps; $('title').textContent = c.title; $('sub').textContent = c.sub; $('go').textContent = c.go;
     $('emailRow').hidden = !!c.noEmail; $('passRow').hidden = !!c.noPass; $('password').value = ''; if (c.pass) $('password').autocomplete = c.pass;
     $('links').replaceChildren(...c.links.map(([to, text]) => { const a = document.createElement('a'); a.href = '?mode=' + to; a.textContent = text; a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '?mode=' + to); show(to); }; return a; }));
     (c.noEmail ? $('password') : $('email')).focus();
   }
-  function signedIn(s) {
-    say(''); $('form').hidden = true; $('out').hidden = false; $('links').replaceChildren();
-    $('next').hidden = false; $('title').textContent = "You're in. Welcome!"; $('sub').textContent = s.email || '';
+  async function billing(action, extra = {}) {
+    const s = await session(); if (!s) throw new Error('Sign in again.');
+    let r; try { r = await fetch(BILLING, { method: 'POST', headers: { Authorization: 'Bearer ' + s.access, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...extra }) }); }
+    catch { throw new Error("Couldn't reach billing. Check your connection."); }
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.'); return j;
   }
+  // Signed in: subscribed -> download (+ Manage billing); not yet -> choose a plan (Stripe Checkout, then back to the download page).
+  async function signedIn(s, note) {
+    say(''); $('form').hidden = true; $('out').hidden = false; $('links').replaceChildren(); $('steps').hidden = true;
+    $('title').textContent = "You're in. Welcome!"; $('sub').textContent = s.email || '';
+    let sub = null; try { sub = (await billing('status')).subscription; } catch {}
+    if (sub && OK.has(sub.status)) { $('next').hidden = false; $('manage').hidden = !sub.stripe_customer_id; $('title').textContent = "You're all set"; }
+    else { $('plan').hidden = false; $('title').textContent = 'Almost there'; }
+    if (note) say(note);
+  }
+  document.querySelectorAll('[data-plan]').forEach(b => b.onclick = async () => {
+    const all = document.querySelectorAll('[data-plan]'); all.forEach(x => x.disabled = true); say('Opening secure checkout...');
+    try { location.href = (await billing('checkout', { plan: b.dataset.plan })).url; }
+    catch (x) { say(x.message, true); all.forEach(x => x.disabled = false); }
+  });
+  $('manage').onclick = async () => { $('manage').disabled = true; try { location.href = (await billing('portal')).url; } catch (x) { say(x.message, true); $('manage').disabled = false; } };
   $('form').onsubmit = async e => {
     e.preventDefault(); const email = $('email').value.trim(), password = $('password').value, c = MODES[mode];
     if (!c.noEmail && !/^\S+@\S+\.\S+$/.test(email)) return say('Enter your email address.', true);
@@ -69,7 +86,7 @@
       try {
         keep(await api('/verify', { body: { type: ty === 'signup' ? 'email' : 'recovery', token_hash: th } }));
         if (ty === 'recovery') return show('recovery');
-        signedIn(read()); return say('Your email is confirmed. You can now sign in to the UnderGlow app.');
+        return signedIn(read(), 'Your email is confirmed.');
       } catch { show(ty === 'recovery' ? 'forgot' : 'confirm'); return say(ty === 'recovery' ? 'That link has expired. Send a new one.' : 'That link has expired or was already used. Try signing in, or enter your email for a new link.', true); }
     }
     const h = new URLSearchParams(location.hash.slice(1));

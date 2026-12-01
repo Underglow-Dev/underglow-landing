@@ -22,10 +22,18 @@
     <form id="form" novalidate>
       <label id="emailRow">Email<input id="email" type="email" autocomplete="email" required></label>
       <label id="passRow">Password<input id="password" type="password" minlength="10" required></label>
+      <p class="auth-steps" id="steps" hidden>1. Create your account &nbsp;·&nbsp; 2. Choose a plan &nbsp;·&nbsp; 3. Download the app</p>
       <button class="btn big" id="go" type="submit">Sign in</button>
     </form>
     <p id="msg" role="status" aria-live="polite"></p>
-    <div class="auth-next" id="next" hidden><strong>Next: open the app</strong><p>Sign in to the UnderGlow app with this same account. Don't have it yet?</p><a class="btn" href="download.html">Download for Windows</a></div>
+    <div class="auth-plan" id="plan" hidden>
+      <strong>Choose your plan</strong>
+      <p>Self-hosted: building and hosting on your own computers. Cancel any time.</p>
+      <button class="btn big" type="button" data-plan="underglow_local_monthly">$24 a month</button>
+      <button class="btn big ghost" type="button" data-plan="underglow_local_yearly">$240 a year <small>2 months free</small></button>
+      <p class="auth-fine">Secure checkout by Stripe. Sales tax is added where required.</p>
+    </div>
+    <div class="auth-next" id="next" hidden><strong>Next: get the app</strong><p>Download UnderGlow and sign in with this same account.</p><a class="btn" href="download.html">Download for Windows</a><button class="btn ghost" id="manage" type="button" hidden>Manage billing</button></div>
     <button class="btn ghost" id="out" type="button" hidden>Sign out</button>
     <p class="auth-links" id="links"></p>
     <p class="auth-fine">By creating an account you agree to the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy policy</a>.</p>
