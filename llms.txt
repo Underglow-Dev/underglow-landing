@@ -9,7 +9,7 @@
 - Hosting: any app that answers on a port (Node, Python, Go, .NET and more) or a folder of plain files. Apps start with Windows and restart after a crash.
 - Private by default: apps are reachable on the local network and the user's own Tailscale, never put on the public internet.
 - Not a replacement for a cloud host when an app must serve strangers on the public internet.
-- Pricing: Self-hosted $28/month. Cloud ($69/month) and Cloud Pro ($129/month) are coming soon.
+- Pricing: Self-hosted $28/month, first 3 days free (card at checkout, cancel before day 3 to pay nothing). Cloud ($69/month) and Cloud Pro ($129/month) are coming soon.
 
 ## Pages
 
