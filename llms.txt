@@ -18,7 +18,6 @@
 - [Guides index](https://underglow.dev/guides.html)
 - [How to keep a Node or Python app running on Windows](https://underglow.dev/keep-app-running-windows.html)
 - [Claude Code on Windows](https://underglow.dev/claude-code-windows.html)
-- [How to host a Discord bot on your own PC](https://underglow.dev/host-discord-bot-pc.html)
 - [Open apps running on your PC from your phone (Tailscale)](https://underglow.dev/open-home-apps-phone-tailscale.html)
 - [UnderGlow vs Render, Railway and Vercel](https://underglow.dev/underglow-vs-render-railway-vercel.html)
 - [Terms](https://underglow.dev/terms.html)
