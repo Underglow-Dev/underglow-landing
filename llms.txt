@@ -1,0 +1,23 @@
+# UnderGlow
+
+> UnderGlow is a Windows desktop app for people who build small apps with AI. Claude Code agents build the app in your own project folders, every change gets a test link in a built-in browser, and one click keeps the finished app running on your own PC, reachable from your phone and laptop on your network or through Tailscale. $28 a month (or $280 a year); your Claude account is billed separately by Anthropic.
+
+## Key facts
+
+- Platform: Windows 10 and 11. Installs per user, no admin rights.
+- AI: runs Claude Code on the user's own Claude account; several agents can work at once, each on its own git branch.
+- Hosting: any app that answers on a port (Node, Python, Go, .NET and more) or a folder of plain files. Apps start with Windows and restart after a crash.
+- Private by default: apps are reachable on the local network and the user's own Tailscale, never put on the public internet.
+- Not a replacement for a cloud host when an app must serve strangers on the public internet.
+- Pricing: Self-hosted $28/month. Cloud ($69/month) and Cloud Pro ($129/month) are coming soon.
+
+## Pages
+
+- [Home](https://underglow.dev/): what UnderGlow does, features, pricing, FAQ
+- [Download](https://underglow.dev/download.html): Windows installer and getting started
+- [Terms](https://underglow.dev/terms.html)
+- [Privacy](https://underglow.dev/privacy.html)
+
+## Contact
+
+tanner@underglow.dev

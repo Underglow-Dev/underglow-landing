@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ncqgxouiekxpiqxnmdwo.supabase.co; base-uri 'none'; form-action 'self'">
-<title>UnderGlow: build small apps with AI, keep them running on your own computer</title>
+<title>UnderGlow: Build Apps with AI and Host Them on Your Own PC</title>
+<link rel="canonical" href="https://underglow.dev/">
 <meta name="description" content="UnderGlow is the desktop app for builders. AI agents build your app in your own folders, you test every change in the built-in browser, and one click keeps it running on your computer, ready on your phone and laptop. No cloud bill, no deploys. $28 a month.">
 <meta name="theme-color" content="#07070f">
 <meta property="og:title" content="UnderGlow: build it with AI, keep it running on your own computer">
@@ -17,8 +18,157 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="UnderGlow: build small apps with AI. Keep them running.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UnderGlow: build it with AI, keep it running on your own computer">
+<meta name="twitter:description" content="The Windows app for builders: Claude Code agents build your app, you test every change, one click keeps it running for your phone and laptop.">
 <meta name="twitter:image" content="https://underglow.dev/og-image.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://underglow.dev/#org",
+   "name": "UnderGlow",
+   "url": "https://underglow.dev/",
+   "logo": "https://underglow.dev/logo.svg",
+   "email": "tanner@underglow.dev",
+   "sameAs": [
+    "https://github.com/Underglow-Dev"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://underglow.dev/#site",
+   "name": "UnderGlow",
+   "url": "https://underglow.dev/",
+   "publisher": {
+    "@id": "https://underglow.dev/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "UnderGlow",
+   "url": "https://underglow.dev/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "description": "A Windows desktop app for building small apps with Claude Code AI agents, testing every change in a built-in browser, and keeping the apps running on your own computer, reachable from your phone and laptop.",
+   "image": "https://underglow.dev/og-image.png",
+   "downloadUrl": "https://underglow.dev/download.html",
+   "publisher": {
+    "@id": "https://underglow.dev/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Self-hosted, monthly",
+     "price": "28",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Self-hosted, yearly",
+     "price": "280",
+     "priceCurrency": "USD"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is UnderGlow?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "UnderGlow is a Windows desktop app for people who build small apps with AI. It runs Claude Code agents in your own project folders, gives every change a test link in a built-in browser, and keeps your finished apps running on your own computer, so you can open them from your phone and laptop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Download the app, create your account, and pick a plan inside the app. Payment goes through Stripe, and you can cancel any time from Manage billing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I keep a Node or Python app running on Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add it to UnderGlow with a name, its folder, its start command (like npm start or python app.py) and its port, then turn on Keep it running. It starts when Windows starts and comes back by itself after a crash. Or ask an agent to set it up for you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do my apps run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your own computer. They answer on your home or office network, and from anywhere through Tailscale if you use it. They are not put on the public internet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my computer is off?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Then your apps are off too. Most builders use a desktop that stays on. When it starts again, UnderGlow starts your apps by itself. The Cloud plans, coming soon, run them on a server that never sleeps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I host?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anything that answers on a port (Node, Python, Go, .NET and more), or a folder of plain files. If it runs on your computer, UnderGlow can keep it running."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does UnderGlow replace a cloud host like Vercel, Render or Netlify?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For apps you, your family or your team use, yes: they run on your own computer with no deploy step and no per-app bill. For apps that must be on the public internet for strangers, a cloud host is still the right tool."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which AI does it use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code, with the AI account you already have. You stay in control of that account and its costs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run several Claude Code agents at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Each agent works on its own branch of your project, so several can build side by side without clashing, and you see what each one is doing live. You approve what goes in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does UnderGlow cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "$28 a month, or $280 a year. Building and hosting are included, with no per-app fees or usage bills. Your Claude account is billed separately by Anthropic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which computers does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Windows 10 and 11 today."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
@@ -40,6 +190,7 @@
         <p class="lead">Have AI agents build the small apps you need, try every change in the built-in browser, then keep them running on your own PC, open on your phone and laptop. No cloud bill, no deploys.</p>
         <div class="hero-cta"><a class="btn big solid" href="download.html">Download for Windows</a><a class="txt-link" href="#pricing">See pricing <span aria-hidden="true">&rarr;</span></a></div>
         <p class="hero-meta">$28 a month &middot; Your apps stay on your own network</p>
+        <p class="hero-def">UnderGlow is a Windows app that lets AI agents build your small apps, then hosts them on your own PC so they are always on for your phone, laptop and team.</p>
       </div>
     </div>
     <figure class="wrap shot">
@@ -263,12 +414,17 @@
     <p class="eyebrow reveal">Questions</p>
     <h2 class="big reveal">Straight answers</h2>
     <div class="qa">
+      <details class="reveal"><summary>What is UnderGlow?</summary><p>UnderGlow is a Windows desktop app for people who build small apps with AI. It runs Claude Code agents in your own project folders, gives every change a test link in a built-in browser, and keeps your finished apps running on your own computer, so you can open them from your phone and laptop.</p></details>
       <details class="reveal"><summary>How do I start?</summary><p>Download the app, create your account, and pick a plan inside the app. Payment goes through Stripe, and you can cancel any time from Manage billing.</p></details>
+      <details class="reveal"><summary>How do I keep a Node or Python app running on Windows?</summary><p>Add it to UnderGlow with a name, its folder, its start command (like npm start or python app.py) and its port, then turn on Keep it running. It starts when Windows starts and comes back by itself after a crash. Or ask an agent to set it up for you.</p></details>
       <details class="reveal"><summary>Where do my apps run?</summary><p>On your own computer. They answer on your home or office network, and from anywhere through Tailscale if you use it. They are not put on the public internet.</p></details>
       <details class="reveal"><summary>What if my computer is off?</summary><p>Then your apps are off too. Most builders use a desktop that stays on. When it starts again, UnderGlow starts your apps by itself. The Cloud plans, coming soon, run them on a server that never sleeps.</p></details>
       <details class="reveal"><summary>What can I host?</summary><p>Anything that answers on a port (Node, Python, Go, .NET and more), or a folder of plain files. If it runs on your computer, UnderGlow can keep it running.</p></details>
+      <details class="reveal"><summary>Does UnderGlow replace a cloud host like Vercel, Render or Netlify?</summary><p>For apps you, your family or your team use, yes: they run on your own computer with no deploy step and no per-app bill. For apps that must be on the public internet for strangers, a cloud host is still the right tool.</p></details>
       <details class="reveal"><summary>Which AI does it use?</summary><p>Claude Code, with the AI account you already have. You stay in control of that account and its costs.</p></details>
-      <details class="reveal"><summary>Which computers does it run on?</summary><p>Windows today.</p></details>
+      <details class="reveal"><summary>Can I run several Claude Code agents at once?</summary><p>Yes. Each agent works on its own branch of your project, so several can build side by side without clashing, and you see what each one is doing live. You approve what goes in.</p></details>
+      <details class="reveal"><summary>How much does UnderGlow cost?</summary><p>$28 a month, or $280 a year. Building and hosting are included, with no per-app fees or usage bills. Your Claude account is billed separately by Anthropic.</p></details>
+      <details class="reveal"><summary>Which computers does it run on?</summary><p>Windows 10 and 11 today.</p></details>
     </div>
   </section>
 

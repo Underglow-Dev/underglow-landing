@@ -1,7 +1,7 @@
 # UnderGlow landing
 
 **underglow.dev** is the Render static site `underglow-web` (public, deploys from `main`). Build command:
-`mkdir -p public && cp *.html *.css *.js *.svg *.woff2 robots.txt public/ && (cp *.png public/ 2>/dev/null || true)` (publish folder `public`). A new top-level file type must be added there.
+`mkdir -p public && cp *.html *.css *.js *.svg *.woff2 *.txt *.xml public/ && (cp *.png public/ 2>/dev/null || true)` (publish folder `public`). A new top-level file type must be added there.
 
 `server.mjs` is the password-gated copy (Render web service `underglow-site`, free plan, its onrender.com address only).
 

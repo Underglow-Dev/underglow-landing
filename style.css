@@ -419,3 +419,4 @@ footer a { text-decoration: none; color: var(--muted); } footer a:hover { color:
 .auth-plan .auth-fine { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
 .auth-next .btn.ghost { margin: 10px 0 0 8px; }
 .auth-steps { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.hero-def { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--dim); max-width: 560px; }
