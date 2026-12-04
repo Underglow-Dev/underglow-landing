@@ -15,11 +15,11 @@ The app for builders: people who make small apps and want to use them easily. Bu
 running on your own computer (UnderGlow's hosting). Hosting is the main story.
 
 - `index.html`: hero (a real screenshot of the Home screen, `hero-home.png`: demo apps on a throwaway data folder, no personal data), who it is for, the loop (ask, build, test, keep running),
-  hosting features, the usual way vs. UnderGlow, building with AI, pricing (Self-hosted, $28/month), FAQ, waitlist.
+  hosting features, the usual way vs. UnderGlow, building with AI, pricing (Self-hosted, $28/month), FAQ.
 - `style.css`: every page's styles (home and legal). No inline styles or scripts: the pages' CSP forbids them (`img-src 'self' data:` for the small icons).
 - `site.js`: scroll reveals, header shadow, the hosting demo. No tracking, respects reduced motion.
 - `og-image.png`: the link preview picture (1200x630) for social sites and YouTube.
-- `waitlist.js`: the waitlist forms and one page view per visit (Supabase, publishable key, variant `builders`). Each new signup is rate limited and emailed by the database (trigger + edge function `waitlist-mail`, UnderGlow repo `docs/waitlist.md`).
+- `track.js` (every page): one anonymous page view per visit to Supabase `page_views` (source = `channel|r:referrer|p:/page`; tag links with `?ref=<place>`).
 - `geist.woff2`: the typeface (SIL OFL, listed on `credits.html`).
 - Legal: `terms.html`, `privacy.html`, `credits.html`. Plain-language drafts: have a lawyer review them and add real contact details before launch.
   The server also serves `/terms` etc. without `.html`.
