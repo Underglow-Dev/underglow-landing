@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<title>UnderGlow vs Render, Railway and Vercel for Small Apps</title>
+<meta name="description" content="Where should a small personal or team app run? A plain comparison of hosting it on your own PC with UnderGlow versus cloud hosts like Render, Railway and Vercel: cost, setup, privacy and when each one wins.">
+<link rel="canonical" href="https://underglow.dev/underglow-vs-render-railway-vercel.html">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="UnderGlow vs Render, Railway and Vercel for small apps">
+<meta property="og:description" content="Where should a small personal or team app run? A plain comparison of hosting it on your own PC with UnderGlow versus cloud hosts like Render, Railway and Vercel: cost, setup, privacy and when each one wins.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://underglow.dev/underglow-vs-render-railway-vercel.html">
+<meta property="og:site_name" content="UnderGlow">
+<meta property="og:image" content="https://underglow.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "UnderGlow vs Render, Railway and Vercel for small apps",
+   "description": "Where should a small personal or team app run? A plain comparison of hosting it on your own PC with UnderGlow versus cloud hosts like Render, Railway and Vercel: cost, setup, privacy and when each one wins.",
+   "url": "https://underglow.dev/underglow-vs-render-railway-vercel.html",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://underglow.dev/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "url": "https://underglow.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://underglow.dev/logo.svg"
+    }
+   },
+   "mainEntityOfPage": "https://underglow.dev/underglow-vs-render-railway-vercel.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underglow.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://underglow.dev/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "UnderGlow vs Render, Railway and Vercel for small apps",
+     "item": "https://underglow.dev/underglow-vs-render-railway-vercel.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it cheaper to host apps on my own computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For small apps used by you and people you know, usually yes: you already own the computer, and UnderGlow is one flat price for as many apps as it can run. Apps for the public are usually better on a cloud host."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can UnderGlow host a public website?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not today. UnderGlow keeps apps private to your network and your Tailscale. For a public site, use a cloud host."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my apps when my computer is off?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are off too. When the computer starts again, UnderGlow starts them by itself."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="hide-s" href="guides.html">Guides</a><a class="hide-s" href="index.html#pricing">Pricing</a><a class="btn small" href="download.html">Download</a></nav></header>
+<main class="wrap doc">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+  <h1>UnderGlow vs Render, Railway and Vercel for small apps</h1>
+  <p class="meta">Updated 4 December 2026</p>
+  <div class="box">The short answer: Render, Railway and Vercel are cloud hosts: best when strangers on the public internet must reach your app, or it must stay up when your computer is off. UnderGlow hosts apps on your own Windows PC: best for apps used by you, your family, your shop or your team, with no deploy step and no per-app bill.</div>
+  <h2>Two different jobs</h2>
+  <p>Cloud hosts run your app on someone else's servers, reachable by anyone. UnderGlow runs it on a computer you already own, reachable from your own devices on your network and through Tailscale. Neither is better in general. They fit different apps.</p>
+  <h2>Side by side</h2>
+  <table>
+  <thead><tr><th></th><th>Render / Railway</th><th>Vercel</th><th>UnderGlow</th></tr></thead>
+  <tbody>
+  <tr><td>Where it runs</td><td>Their cloud servers</td><td>Their cloud (front ends, serverless functions)</td><td>Your own Windows PC</td></tr>
+  <tr><td>Who can reach it</td><td>Anyone on the internet</td><td>Anyone on the internet</td><td>Your devices: local network and your Tailscale</td></tr>
+  <tr><td>Getting an app online</td><td>Connect a repo, set up a build, push, wait for the deploy</td><td>Connect a repo, push, wait for the deploy</td><td>Pick a folder and a start command, click Keep it running</td></tr>
+  <tr><td>Cost model</td><td>Per service and usage; free tiers have limits</td><td>Free hobby tier; paid per seat and usage</td><td>$28 a month flat, as many apps as your PC can run</td></tr>
+  <tr><td>Always on</td><td>Yes (free tiers may sleep when idle)</td><td>Functions run on request</td><td>While your PC is on</td></tr>
+  <tr><td>Your data</td><td>On their servers</td><td>On their servers</td><td>On your computer</td></tr>
+  <tr><td>Long-running processes (bots, workers)</td><td>Yes</td><td>Not its focus</td><td>Yes</td></tr>
+  <tr><td>Building with AI</td><td>Not included</td><td>Not included</td><td>Claude Code agents, a test link per change</td></tr>
+  </tbody>
+  </table>
+  <p class="meta">Cloud plans and limits change often: check each host's pricing page for today's numbers.</p>
+  <h2>Choose a cloud host when</h2>
+  <ul>
+  <li>The public must reach it: a store, a sign-up page, a product for strangers.</li>
+  <li>It must stay up when your computer is off, or survive your home internet going down.</li>
+  <li>It needs to scale to many users at once.</li>
+  </ul>
+  <h2>Choose your own PC (UnderGlow) when</h2>
+  <ul>
+  <li>The users are you, your family, your shop or your team.</li>
+  <li>You want to change it and see the change running in seconds, without a deploy.</li>
+  <li>You have several small apps and do not want a bill, a dashboard and a build setup for each.</li>
+  <li>You would rather keep the data at home.</li>
+  </ul>
+  <p>Most builders end up with both: a few public things in the cloud, and many small private tools at home. UnderGlow is for the second group. Its Cloud plans, coming soon, add a server of your own that stays on when your computer is off.</p>
+  <h2>Common questions</h2>
+  <h3>Is it cheaper to host apps on my own computer?</h3>
+  <p>For small apps used by you and people you know, usually yes: you already own the computer, and UnderGlow is one flat price for as many apps as it can run. Apps for the public are usually better on a cloud host.</p>
+  <h3>Can UnderGlow host a public website?</h3>
+  <p>Not today. UnderGlow keeps apps private to your network and your Tailscale. For a public site, use a cloud host.</p>
+  <h3>What happens to my apps when my computer is off?</h3>
+  <p>They are off too. When the computer starts again, UnderGlow starts them by itself.</p>
+
+  <div class="box cta-box"><strong>Try it with UnderGlow.</strong> Build small apps with AI agents, test every change, and keep them running on your own Windows PC. $28 a month. <a href="download.html">Download for Windows</a></div>
+  <p class="more">More guides: <a href="keep-app-running-windows.html">Keep an app running on Windows</a> &middot; <a href="claude-code-windows.html">Claude Code on Windows</a> &middot; <a href="host-discord-bot-pc.html">Host a Discord bot on your PC</a> &middot; <a href="open-home-apps-phone-tailscale.html">Open home apps from your phone</a></p>
+</main>
+<footer><nav aria-label="Footer"><a href="guides.html">Guides</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
+</body>
+</html>

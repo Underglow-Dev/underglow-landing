@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<title>How to Keep a Node or Python App Running on Windows</title>
+<meta name="description" content="Keep a Node.js or Python app running on Windows after you close the terminal: start it with Windows, restart it after a crash, and reach it from your phone. Three ways, from manual to one click.">
+<link rel="canonical" href="https://underglow.dev/keep-app-running-windows.html">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="How to keep a Node or Python app running on Windows">
+<meta property="og:description" content="Keep a Node.js or Python app running on Windows after you close the terminal: start it with Windows, restart it after a crash, and reach it from your phone. Three ways, from manual to one click.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://underglow.dev/keep-app-running-windows.html">
+<meta property="og:site_name" content="UnderGlow">
+<meta property="og:image" content="https://underglow.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to keep a Node or Python app running on Windows",
+   "description": "Keep a Node.js or Python app running on Windows after you close the terminal: start it with Windows, restart it after a crash, and reach it from your phone. Three ways, from manual to one click.",
+   "url": "https://underglow.dev/keep-app-running-windows.html",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://underglow.dev/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "url": "https://underglow.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://underglow.dev/logo.svg"
+    }
+   },
+   "mainEntityOfPage": "https://underglow.dev/keep-app-running-windows.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underglow.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://underglow.dev/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to keep a Node or Python app running on Windows",
+     "item": "https://underglow.dev/keep-app-running-windows.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I run a Node app in the background on Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Run it under something that owns the process instead of a terminal window: a scheduled task at startup, a process manager like PM2, or UnderGlow's Keep it running switch, which also restarts it after a crash and keeps its logs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I make a Python script start automatically on Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use Task Scheduler with an \"At startup\" trigger that runs your script from its folder, or add it to UnderGlow with its folder and the command python app.py and turn on Keep it running."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my computer have to stay on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. An app hosted on your PC is only up while the PC is on. Set Windows to never sleep on that computer, or use a desktop that stays on."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="hide-s" href="guides.html">Guides</a><a class="hide-s" href="index.html#pricing">Pricing</a><a class="btn small" href="download.html">Download</a></nav></header>
+<main class="wrap doc">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+  <h1>How to keep a Node or Python app running on Windows</h1>
+  <p class="meta">Updated 4 December 2026</p>
+  <div class="box">The short answer: a terminal window is not a server. To keep an app running on Windows you need something that starts it when the computer starts, restarts it when it crashes, and keeps its logs. You can wire that up yourself (Task Scheduler, a process manager like PM2, or a Windows service wrapper), or let an app like UnderGlow do it with one switch.</div>
+  <h2>Why your app stops</h2>
+  <p>When you run <code>npm start</code> or <code>python app.py</code> in a terminal, the app lives inside that window. Close the window, log out, restart for an update, or hit an unhandled error at 3 AM, and the app is gone until you start it again by hand. That is fine while you build. It is not fine for a recipe site the family uses, a shop dashboard, or a bot your friends rely on.</p>
+  <p>An app that "stays up" needs four things:</p>
+  <ol>
+  <li><strong>Start on boot.</strong> It comes back after Windows restarts, without you logging in and opening a terminal.</li>
+  <li><strong>Restart on crash.</strong> If it dies, it comes back by itself, but stops trying if it keeps failing.</li>
+  <li><strong>Logs.</strong> When something goes wrong you can read what happened.</li>
+  <li><strong>A fixed port and address.</strong> Your phone and laptop always find it in the same place.</li>
+  </ol>
+  <h2>Option 1: Task Scheduler (built into Windows)</h2>
+  <p>Windows Task Scheduler can run a command "At startup". Create a task, point it at a small <code>.cmd</code> file that changes to your project folder and runs your start command, and tick "Run whether user is logged on or not".</p>
+  <ul>
+  <li><strong>Good:</strong> free, nothing to install.</li>
+  <li><strong>Missing:</strong> it does not restart a crashed app on its own (only on a schedule or with retry settings), there are no logs unless you redirect output to a file yourself, and you manage each app by hand.</li>
+  </ul>
+  <h2>Option 2: A process manager (PM2 for Node)</h2>
+  <p>PM2 is a popular process manager for Node.js. <code>pm2 start app.js</code> keeps the app running and restarts it after a crash, and <code>pm2 logs</code> shows its output. On Windows, starting PM2 itself at boot needs an extra helper package or a scheduled task. Python apps can run under PM2 too, or under a service wrapper such as NSSM.</p>
+  <ul>
+  <li><strong>Good:</strong> real crash restarts and logs, well known.</li>
+  <li><strong>Missing:</strong> it is all command line, startup on Windows takes extra setup, and you still pick ports, open the firewall and find your PC's address yourself.</li>
+  </ul>
+  <h2>Option 3: One switch in UnderGlow</h2>
+  <p>UnderGlow is a Windows app for people who build small apps. Its Home screen is a wall of your apps, and keeping one running takes four fields and a switch:</p>
+  <ol>
+  <li>Open Home and click the <strong>+</strong> logo to add an app.</li>
+  <li>Give it a <strong>name</strong>, pick its <strong>folder</strong>, and type its <strong>start command</strong> (for example <code>npm start</code> or <code>python app.py</code>), or choose "serve a folder of files" for a plain website.</li>
+  <li>Pick a <strong>port</strong>, or leave it empty and UnderGlow takes the first free one from 8100.</li>
+  <li>Turn on <strong>Keep it running</strong>.</li>
+  </ol>
+  <p>From then on the app starts when UnderGlow starts with your computer, and comes back after a crash (after 1, 2, 5, 10, 30 and 60 seconds). If it crashes five times in two minutes, UnderGlow leaves it off and shows you why, instead of looping forever. Logs are kept for every app, and Home shows a green dot for each one that is up.</p>
+  <p>You can also just ask: tell an UnderGlow agent "keep the book club app running" and it sets it up for you.</p>
+  <h2>The one thing your app must do: listen on PORT</h2>
+  <p>Whatever tool you use, your app should read its port from the <code>PORT</code> environment variable and listen on all addresses (<code>0.0.0.0</code>) so other devices can reach it. UnderGlow passes both as <code>PORT</code> and <code>HOST</code>.</p>
+  <pre><code>// Node (Express)
+  app.listen(process.env.PORT || 3000, process.env.HOST || '0.0.0.0');
+  
+  # Python (Flask)
+  app.run(host=os.environ.get('HOST', '0.0.0.0'), port=int(os.environ.get('PORT', 5000)))</code></pre>
+  <p>If your app only listens on <code>127.0.0.1</code> or <code>localhost</code>, it works on your PC but your phone cannot see it. UnderGlow notices this and tells you in the app's log.</p>
+  <h2>Reaching it from your phone</h2>
+  <p>Once the app is running, open it from any device on the same Wi-Fi at <code>http://&lt;your PC's IP&gt;:&lt;port&gt;</code>. Windows Firewall blocks this by default; UnderGlow's <strong>Allow on my network</strong> button adds one rule that lets in your local network and Tailscale only. For access from anywhere, see <a href="open-home-apps-phone-tailscale.html">opening your home apps from your phone with Tailscale</a>.</p>
+  <h2>Common questions</h2>
+  <h3>How do I run a Node app in the background on Windows?</h3>
+  <p>Run it under something that owns the process instead of a terminal window: a scheduled task at startup, a process manager like PM2, or UnderGlow's Keep it running switch, which also restarts it after a crash and keeps its logs.</p>
+  <h3>How do I make a Python script start automatically on Windows?</h3>
+  <p>Use Task Scheduler with an "At startup" trigger that runs your script from its folder, or add it to UnderGlow with its folder and the command <code>python app.py</code> and turn on Keep it running.</p>
+  <h3>Does my computer have to stay on?</h3>
+  <p>Yes. An app hosted on your PC is only up while the PC is on. Set Windows to never sleep on that computer, or use a desktop that stays on.</p>
+
+  <div class="box cta-box"><strong>Try it with UnderGlow.</strong> Build small apps with AI agents, test every change, and keep them running on your own Windows PC. $28 a month. <a href="download.html">Download for Windows</a></div>
+  <p class="more">More guides: <a href="claude-code-windows.html">Claude Code on Windows</a> &middot; <a href="host-discord-bot-pc.html">Host a Discord bot on your PC</a> &middot; <a href="open-home-apps-phone-tailscale.html">Open home apps from your phone</a> &middot; <a href="underglow-vs-render-railway-vercel.html">UnderGlow vs Render, Railway, Vercel</a></p>
+</main>
+<footer><nav aria-label="Footer"><a href="guides.html">Guides</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
+</body>
+</html>

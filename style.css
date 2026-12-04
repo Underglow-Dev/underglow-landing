@@ -420,3 +420,14 @@ footer a { text-decoration: none; color: var(--muted); } footer a:hover { color:
 .auth-next .btn.ghost { margin: 10px 0 0 8px; }
 .auth-steps { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .hero-def { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--dim); max-width: 560px; }
+.doc h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+.doc pre { margin: 12px 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.03); }
+.doc pre code { font-size: 13px; color: #c8c8d8; }
+.doc ol, .doc ul { padding-left: 22px; }
+.doc li + li { margin-top: 6px; }
+.doc .crumbs { font-size: 14px; color: var(--dim); margin-bottom: 10px; }
+.doc .cta-box { margin-top: 40px; }
+.doc .more { margin-top: 20px; font-size: 14.5px; }
+.doc .guide-list { list-style: none; padding: 0; }
+.doc .guide-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.doc table { display: block; overflow-x: auto; }

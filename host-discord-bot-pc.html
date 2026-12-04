@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<title>How to Host a Discord Bot on Your Own PC, 24/7</title>
+<meta name="description" content="Host a Discord bot on your own Windows PC instead of paying for a server: keep it online 24/7, restart it after a crash, and keep its token out of your code.">
+<link rel="canonical" href="https://underglow.dev/host-discord-bot-pc.html">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="How to host a Discord bot on your own PC">
+<meta property="og:description" content="Host a Discord bot on your own Windows PC instead of paying for a server: keep it online 24/7, restart it after a crash, and keep its token out of your code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://underglow.dev/host-discord-bot-pc.html">
+<meta property="og:site_name" content="UnderGlow">
+<meta property="og:image" content="https://underglow.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to host a Discord bot on your own PC",
+   "description": "Host a Discord bot on your own Windows PC instead of paying for a server: keep it online 24/7, restart it after a crash, and keep its token out of your code.",
+   "url": "https://underglow.dev/host-discord-bot-pc.html",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://underglow.dev/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "url": "https://underglow.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://underglow.dev/logo.svg"
+    }
+   },
+   "mainEntityOfPage": "https://underglow.dev/host-discord-bot-pc.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underglow.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://underglow.dev/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to host a Discord bot on your own PC",
+     "item": "https://underglow.dev/host-discord-bot-pc.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I host a Discord bot on my own computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A Discord bot only connects out to Discord, so any computer that stays on can host it, with no port forwarding. Run it with something that restarts it after a crash and starts it with Windows."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I keep my Discord bot online 24/7 for free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Host it on a computer you already own that stays on, under a tool that restarts it after crashes and starts it at boot, such as PM2, Task Scheduler, or UnderGlow's Keep it running switch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where should I put my Discord bot token?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In an environment variable, such as DISCORD_TOKEN, read by your code. Never in the code itself or in a file you share."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="hide-s" href="guides.html">Guides</a><a class="hide-s" href="index.html#pricing">Pricing</a><a class="btn small" href="download.html">Download</a></nav></header>
+<main class="wrap doc">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+  <h1>How to host a Discord bot on your own PC</h1>
+  <p class="meta">Updated 4 December 2026</p>
+  <div class="box">The short answer: a Discord bot does not need a cloud server. It only makes outgoing connections to Discord, so any computer that stays on can host it. Run it with something that restarts it after a crash and starts it with Windows, keep the token in an environment variable, and it stays online.</div>
+  <h2>Why your own PC works well for a bot</h2>
+  <p>A Discord bot connects <em>out</em> to Discord's gateway. Nobody connects <em>in</em> to it, so you do not need a public address, port forwarding, or a domain. A desktop at home or in the office that stays on is enough for a bot that serves your friends, your community or your team. What it does need is to stay running.</p>
+  <h2>Step 1: Keep the token out of the code</h2>
+  <p>Read the bot token from an environment variable, never from a file you might commit or share:</p>
+  <pre><code>// discord.js
+  client.login(process.env.DISCORD_TOKEN);
+  
+  # discord.py
+  bot.run(os.environ['DISCORD_TOKEN'])</code></pre>
+  <h2>Step 2: Give it a tiny health page</h2>
+  <p>Hosting tools (including UnderGlow) know an app is up when it answers on a port. A bot does not serve web pages, so add a few lines that answer on <code>PORT</code>. It is also handy: open it from your phone to see if the bot is alive.</p>
+  <pre><code>// Node
+  require('http').createServer((q, s) =&gt; s.end(client.isReady() ? 'online' : 'starting'))
+  .listen(process.env.PORT || 8100, process.env.HOST || '0.0.0.0');</code></pre>
+  <h2>Step 3: Keep it running</h2>
+  <p>In UnderGlow, add the bot on Home with its folder, its start command (<code>node bot.js</code> or <code>python bot.py</code>), and put <code>DISCORD_TOKEN</code> in its <strong>settings</strong> (environment variables kept next to the app, not in your code). Turn on <strong>Keep it running</strong>. The bot starts when your computer starts, comes back after a crash, and if it keeps crashing UnderGlow stops it and shows the reason from its log, for example an invalid token.</p>
+  <p>Without UnderGlow, the same idea works with PM2 or Task Scheduler: see <a href="keep-app-running-windows.html">how to keep an app running on Windows</a>.</p>
+  <h2>Step 4: Stop Windows from sleeping</h2>
+  <p>In Settings, System, Power, set "Make my device sleep" to Never on the computer that hosts the bot. A sleeping PC means an offline bot.</p>
+  <h2>When a cloud host is the better choice</h2>
+  <p>If the bot serves thousands of servers, must survive your home internet going down, or your computer cannot stay on, a small cloud server is the right tool. For a bot that serves people you know, your own PC is free, fast, and easy to change.</p>
+  <h2>Common questions</h2>
+  <h3>Can I host a Discord bot on my own computer?</h3>
+  <p>Yes. A Discord bot only connects out to Discord, so any computer that stays on can host it, with no port forwarding. Run it with something that restarts it after a crash and starts it with Windows.</p>
+  <h3>How do I keep my Discord bot online 24/7 for free?</h3>
+  <p>Host it on a computer you already own that stays on, under a tool that restarts it after crashes and starts it at boot, such as PM2, Task Scheduler, or UnderGlow's Keep it running switch.</p>
+  <h3>Where should I put my Discord bot token?</h3>
+  <p>In an environment variable, such as DISCORD_TOKEN, read by your code. Never in the code itself or in a file you share.</p>
+
+  <div class="box cta-box"><strong>Try it with UnderGlow.</strong> Build small apps with AI agents, test every change, and keep them running on your own Windows PC. $28 a month. <a href="download.html">Download for Windows</a></div>
+  <p class="more">More guides: <a href="keep-app-running-windows.html">Keep an app running on Windows</a> &middot; <a href="claude-code-windows.html">Claude Code on Windows</a> &middot; <a href="open-home-apps-phone-tailscale.html">Open home apps from your phone</a> &middot; <a href="underglow-vs-render-railway-vercel.html">UnderGlow vs Render, Railway, Vercel</a></p>
+</main>
+<footer><nav aria-label="Footer"><a href="guides.html">Guides</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Open Apps Running on Your PC from Your Phone (Tailscale)</title>
+<meta name="description" content="Reach a web app running on your Windows PC from your phone: on the same Wi-Fi with your PC's address, and from anywhere with Tailscale, without port forwarding or putting it on the public internet.">
+<link rel="canonical" href="https://underglow.dev/open-home-apps-phone-tailscale.html">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="Open apps running on your PC from your phone, at home or anywhere">
+<meta property="og:description" content="Reach a web app running on your Windows PC from your phone: on the same Wi-Fi with your PC's address, and from anywhere with Tailscale, without port forwarding or putting it on the public internet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://underglow.dev/open-home-apps-phone-tailscale.html">
+<meta property="og:site_name" content="UnderGlow">
+<meta property="og:image" content="https://underglow.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Open apps running on your PC from your phone, at home or anywhere",
+   "description": "Reach a web app running on your Windows PC from your phone: on the same Wi-Fi with your PC's address, and from anywhere with Tailscale, without port forwarding or putting it on the public internet.",
+   "url": "https://underglow.dev/open-home-apps-phone-tailscale.html",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://underglow.dev/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "url": "https://underglow.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://underglow.dev/logo.svg"
+    }
+   },
+   "mainEntityOfPage": "https://underglow.dev/open-home-apps-phone-tailscale.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underglow.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://underglow.dev/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Open apps running on your PC from your phone, at home or anywhere",
+     "item": "https://underglow.dev/open-home-apps-phone-tailscale.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I access a localhost app from my phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Make the app listen on 0.0.0.0 instead of localhost, allow its port through Windows Firewall, and open http://your-PC-IP:port on your phone while it is on the same Wi-Fi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Tailscale safer than port forwarding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. With Tailscale only your own signed-in devices can reach the app. Port forwarding opens it to anyone on the internet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a domain name to reach my home app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. On your own network or Tailscale you use the PC's address or name. A domain is only needed for apps that strangers on the public internet must reach."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="hide-s" href="guides.html">Guides</a><a class="hide-s" href="index.html#pricing">Pricing</a><a class="btn small" href="download.html">Download</a></nav></header>
+<main class="wrap doc">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+  <h1>Open apps running on your PC from your phone, at home or anywhere</h1>
+  <p class="meta">Updated 4 December 2026</p>
+  <div class="box">The short answer: on the same Wi-Fi, open <code>http://&lt;your PC's IP address&gt;:&lt;port&gt;</code> on your phone, after allowing the port through Windows Firewall. From anywhere, install Tailscale on the PC and the phone, sign in to the same account, and use the PC's Tailscale name or address instead. No port forwarding, and nothing is open to the public internet.</div>
+  <h2>At home: same Wi-Fi</h2>
+  <ol>
+  <li><strong>Make the app listen on all addresses.</strong> It must listen on <code>0.0.0.0</code>, not only <code>localhost</code>, or only the PC itself can see it.</li>
+  <li><strong>Find your PC's address.</strong> Run <code>ipconfig</code> and look for the IPv4 address, often something like <code>192.168.1.20</code>.</li>
+  <li><strong>Allow it through Windows Firewall</strong> for your private network.</li>
+  <li><strong>Open it on your phone:</strong> <code>http://192.168.1.20:8100</code> (your address and your app's port).</li>
+  </ol>
+  <p>Tip: your router may give the PC a new address one day. Reserve its address in the router, or use the computer's name instead.</p>
+  <h2>From anywhere: Tailscale</h2>
+  <p>Tailscale makes a private network of your own devices. Each device gets a stable address (starting with 100.) and, with MagicDNS, a name. Traffic goes directly and encrypted between your devices, and nothing is exposed to the public internet.</p>
+  <ol>
+  <li>Install Tailscale on the PC that runs your apps, and sign in.</li>
+  <li>Install the Tailscale app on your phone and sign in to the same account.</li>
+  <li>Open <code>http://&lt;pc-name&gt;:8100</code> or <code>http://100.x.y.z:8100</code> on your phone, from any network.</li>
+  </ol>
+  <p>This is far safer than port forwarding on your router, which puts the app in front of anyone on the internet.</p>
+  <h2>How UnderGlow makes this one step</h2>
+  <p>For every app you keep running, UnderGlow:</p>
+  <ul>
+  <li>starts it on <code>0.0.0.0</code> with a fixed port, so it is reachable from other devices;</li>
+  <li>shows the addresses other devices use (local network, computer name and Tailscale), and copies one with a click;</li>
+  <li>adds the firewall rule with one button, <strong>Allow on my network</strong>, which lets in only your local network and Tailscale (100.64.0.0/10), never the whole internet.</li>
+  </ul>
+  <p>Not set up yet? Start with <a href="keep-app-running-windows.html">keeping the app running on Windows</a>.</p>
+  <h2>Common questions</h2>
+  <h3>How do I access a localhost app from my phone?</h3>
+  <p>Make the app listen on 0.0.0.0 instead of localhost, allow its port through Windows Firewall, and open http://your-PC-IP:port on your phone while it is on the same Wi-Fi.</p>
+  <h3>Is Tailscale safer than port forwarding?</h3>
+  <p>Yes. With Tailscale only your own signed-in devices can reach the app. Port forwarding opens it to anyone on the internet.</p>
+  <h3>Do I need a domain name to reach my home app?</h3>
+  <p>No. On your own network or Tailscale you use the PC's address or name. A domain is only needed for apps that strangers on the public internet must reach.</p>
+
+  <div class="box cta-box"><strong>Try it with UnderGlow.</strong> Build small apps with AI agents, test every change, and keep them running on your own Windows PC. $28 a month. <a href="download.html">Download for Windows</a></div>
+  <p class="more">More guides: <a href="keep-app-running-windows.html">Keep an app running on Windows</a> &middot; <a href="claude-code-windows.html">Claude Code on Windows</a> &middot; <a href="host-discord-bot-pc.html">Host a Discord bot on your PC</a> &middot; <a href="underglow-vs-render-railway-vercel.html">UnderGlow vs Render, Railway, Vercel</a></p>
+</main>
+<footer><nav aria-label="Footer"><a href="guides.html">Guides</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Claude Code on Windows: Set Up and Run Agents in an App</title>
+<meta name="description" content="How to use Claude Code on Windows: install it, sign in, and run several Claude Code agents side by side on their own git branches, with a test link for every change. Terminal or app, your choice.">
+<link rel="canonical" href="https://underglow.dev/claude-code-windows.html">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="Claude Code on Windows, without living in the terminal">
+<meta property="og:description" content="How to use Claude Code on Windows: install it, sign in, and run several Claude Code agents side by side on their own git branches, with a test link for every change. Terminal or app, your choice.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://underglow.dev/claude-code-windows.html">
+<meta property="og:site_name" content="UnderGlow">
+<meta property="og:image" content="https://underglow.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Claude Code on Windows, without living in the terminal",
+   "description": "How to use Claude Code on Windows: install it, sign in, and run several Claude Code agents side by side on their own git branches, with a test link for every change. Terminal or app, your choice.",
+   "url": "https://underglow.dev/claude-code-windows.html",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://underglow.dev/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "url": "https://underglow.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "UnderGlow",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://underglow.dev/logo.svg"
+    }
+   },
+   "mainEntityOfPage": "https://underglow.dev/claude-code-windows.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underglow.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://underglow.dev/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Claude Code on Windows, without living in the terminal",
+     "item": "https://underglow.dev/claude-code-windows.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Claude Code work on Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Claude Code runs on Windows 10 and 11. You can run it in a terminal, or inside UnderGlow, which installs and signs it in for you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run multiple Claude Code agents at the same time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Give each agent its own git worktree and branch so they do not edit the same files. UnderGlow does this for every agent automatically and shows all of them on one screen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a GUI for Claude Code on Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "UnderGlow is a Windows app that runs Claude Code agents in panes on one screen, with a status board, a built-in browser for testing each change, and a readable view of each terminal. Claude Code itself is unchanged."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to pay for UnderGlow and Claude?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, separately. Your Claude account is billed by Anthropic. UnderGlow is $28 a month for the app."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">UnderGlow</a><nav aria-label="Main"><a class="hide-s" href="guides.html">Guides</a><a class="hide-s" href="index.html#pricing">Pricing</a><a class="btn small" href="download.html">Download</a></nav></header>
+<main class="wrap doc">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+  <h1>Claude Code on Windows, without living in the terminal</h1>
+  <p class="meta">Updated 4 December 2026</p>
+  <div class="box">The short answer: Claude Code is Anthropic's coding agent that runs in a terminal. It works on Windows 10 and 11. You can use it in a plain terminal, or run it inside an app like UnderGlow, which installs it, signs you in, and lets several agents work at once on separate branches while you watch and test their work.</div>
+  <h2>What Claude Code is</h2>
+  <p>Claude Code is an AI agent from Anthropic that reads your project, edits files, and runs commands for you, from a plain-language request. You use it with your own Claude account. It runs in a terminal: you type <code>claude</code> in a project folder and start talking.</p>
+  <h2>Running it in a plain terminal</h2>
+  <p>Install it the way <a href="https://docs.anthropic.com/en/docs/claude-code/overview">Anthropic's Claude Code docs</a> describe for Windows, open a terminal in your project folder, run <code>claude</code>, and sign in when it asks. This is all you need for one agent on one task.</p>
+  <p>It gets harder when you want more:</p>
+  <ul>
+  <li><strong>Several agents at once.</strong> Two agents editing the same folder step on each other. The usual fix is a separate git worktree and branch per agent, which you set up and clean up by hand.</li>
+  <li><strong>Knowing who needs you.</strong> With five terminal windows open, you have to check each one to see which agent is waiting for an answer.</li>
+  <li><strong>Testing the work.</strong> Each change needs its dev server started, a browser opened, and someone to look at it before it is kept.</li>
+  </ul>
+  <h2>Running it inside UnderGlow</h2>
+  <p>UnderGlow is a Windows app built around Claude Code. Each agent is Claude's own terminal, shown in a pane on one screen, so every Claude command and screen still works. On top of that:</p>
+  <ol>
+  <li><strong>Guided setup.</strong> UnderGlow installs the Claude Code command line and signs you in, inside its own terminal, with your own Claude account.</li>
+  <li><strong>Every task on its own branch.</strong> Each agent gets its own git worktree, so several can build side by side without clashing. You approve what goes in.</li>
+  <li><strong>A board of who needs you.</strong> Each agent shows if it is working, waiting for you, or done.</li>
+  <li><strong>A test link for every change.</strong> Agents start their test servers through UnderGlow, and the page opens in the built-in browser so you can click around before you approve it.</li>
+  <li><strong>An easier-to-read view.</strong> Switch any agent between Claude's own screen and UnderGlow's view of the same terminal, which is easier to read and keeps every character.</li>
+  </ol>
+  <p>When an app is finished, the same window keeps it running on your PC: see <a href="keep-app-running-windows.html">how to keep an app running on Windows</a>.</p>
+  <h2>What it costs</h2>
+  <p>Claude Code uses your Claude account, billed by Anthropic. UnderGlow is a separate $28 a month for the app, with no per-message fees: it never resells AI usage.</p>
+  <h2>Common questions</h2>
+  <h3>Does Claude Code work on Windows?</h3>
+  <p>Yes. Claude Code runs on Windows 10 and 11. You can run it in a terminal, or inside UnderGlow, which installs and signs it in for you.</p>
+  <h3>Can I run multiple Claude Code agents at the same time?</h3>
+  <p>Yes. Give each agent its own git worktree and branch so they do not edit the same files. UnderGlow does this for every agent automatically and shows all of them on one screen.</p>
+  <h3>Is there a GUI for Claude Code on Windows?</h3>
+  <p>UnderGlow is a Windows app that runs Claude Code agents in panes on one screen, with a status board, a built-in browser for testing each change, and a readable view of each terminal. Claude Code itself is unchanged.</p>
+  <h3>Do I need to pay for UnderGlow and Claude?</h3>
+  <p>Yes, separately. Your Claude account is billed by Anthropic. UnderGlow is $28 a month for the app.</p>
+
+  <div class="box cta-box"><strong>Try it with UnderGlow.</strong> Build small apps with AI agents, test every change, and keep them running on your own Windows PC. $28 a month. <a href="download.html">Download for Windows</a></div>
+  <p class="more">More guides: <a href="keep-app-running-windows.html">Keep an app running on Windows</a> &middot; <a href="host-discord-bot-pc.html">Host a Discord bot on your PC</a> &middot; <a href="open-home-apps-phone-tailscale.html">Open home apps from your phone</a> &middot; <a href="underglow-vs-render-railway-vercel.html">UnderGlow vs Render, Railway, Vercel</a></p>
+</main>
+<footer><nav aria-label="Footer"><a href="guides.html">Guides</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="credits.html">Credits and licences</a><a href="index.html">Home</a></nav><div>© <span id="year">2026</span> UnderGlow</div></footer>
+</body>
+</html>
